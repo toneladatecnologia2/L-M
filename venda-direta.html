@@ -452,8 +452,7 @@
 
       const itemsLines = summary.items
         .map(it => `• ${it.qty}x ${it.product.name} [${getProductLabName(it.product)}] (${it.mode === 'BOX' ? 'Box 10 pçs' : 'Unitário'}) = ${formatBRL(it.subtotal)}`)
-        .join("
-");
+        .join("\\n");
       const rawPhone = (storeConfig.storeWhatsapp || "").replace(/\D/g, "");
       const waPhone = rawPhone.startsWith("55") ? rawPhone : `55${rawPhone}`;
       const waUrl = rawPhone
