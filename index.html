@@ -2326,8 +2326,9 @@ Total de Boxes Fechados neste ciclo: ${completedBoxesReport.length}
 
       const sortedList = sortProductsAlphabetically(products);
       const filtered = sortedList.filter(p => {
-        // Somente produtos de laboratórios abertos
+        // Somente produtos de laboratórios abertos e com valor de Rateio definido
         if (!isProductLabOpen(p)) return false;
+        if (Number(p.fullPrice || 0) <= 0) return false;
 
         // Filtro por laboratório clicado
         if (selectedLabId !== "ALL_OPEN") {
@@ -3171,13 +3172,17 @@ ${itemsBulletList}
       alert(`Produto cadastrado na ${BRAND_NAME} com valores independentes!`);
     };
 
-    window.editProductPrice = async function (productId, prodName, currentFullPrice, currentBoxPrice) {
-      if (!verifyCurrentAdminPassword()) return;
+    window.editProductPrice = async function (productId, prodName, currentFullPrice, currentBoxPrice, currentDepositPrice = 20) {
+      const depInput = prompt(
+        `Editar valores do RATEIO para "${prodName}" (sem precisar de senha)\n\n1) Digite o novo VALOR DO SINAL (ex: 20.00):`,
+        Number(currentDepositPrice || 20).toFixed(2)
+      );
+      if (depInput === null) return;
+      const newDepPrice = Number(depInput.replace(",", ".").trim());
+      if (isNaN(newDepPrice) || newDepPrice < 0) { alert("Valor do sinal inválido!"); return; }
 
       const unitInput = prompt(
-        `Editar valores independentes de "${prodName}"
-
-1) Digite o novo VALOR UNITÁRIO (por peça) (ex: 350.00):`,
+        `2) Digite o novo VALOR UNITÁRIO DO RATEIO (por peça) para "${prodName}" (ex: 350.00):`,
         Number(currentFullPrice || 0).toFixed(2)
       );
       if (unitInput === null) return;
@@ -3186,24 +3191,22 @@ ${itemsBulletList}
 
       const defaultBox = currentBoxPrice !== undefined && currentBoxPrice !== null ? Number(currentBoxPrice) : newUnitPrice * 10;
       const boxInput = prompt(
-        `2) Digite o novo VALOR DO BOX (10 peças) independente para "${prodName}" (ex: 3200.00):`,
+        `3) Digite o novo VALOR DO BOX (10 peças) DO RATEIO para "${prodName}" (ex: 3200.00):`,
         defaultBox.toFixed(2)
       );
       if (boxInput === null) return;
       const newBoxPrice = Number(boxInput.replace(",", ".").trim());
       if (isNaN(newBoxPrice) || newBoxPrice <= 0) { alert("Valor do Box inválido!"); return; }
 
-      await updateDoc(doc(db, COL.products, productId), { fullPrice: newUnitPrice, boxPrice: newBoxPrice });
-      await logAdminAudit("Alterou valores do produto", `${prodName} | Unitário: ${formatBRL(newUnitPrice)} | Box: ${formatBRL(newBoxPrice)}`);
-      alert(`Valores atualizados!
-Unitário: ${formatBRL(newUnitPrice)}
-Box (10 pçs): ${formatBRL(newBoxPrice)}`);
+      await updateDoc(doc(db, COL.products, productId), { depositPrice: newDepPrice, fullPrice: newUnitPrice, boxPrice: newBoxPrice });
+      await logAdminAudit("Alterou valores do Rateio", `${prodName} | Sinal: ${formatBRL(newDepPrice)} | Unitário: ${formatBRL(newUnitPrice)} | Box: ${formatBRL(newBoxPrice)}`);
+      alert(`Valores do Rateio atualizados!\nSinal: ${formatBRL(newDepPrice)}\nUnitário: ${formatBRL(newUnitPrice)}\nBox (10 pçs): ${formatBRL(newBoxPrice)}`);
     };
 
     window.importBulkProducts = async function () {
       const raw = document.getElementById("bulkInput").value.trim();
       if (!raw) return;
-      const lines = raw.split("").filter(l => l.trim());
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
       let count = 0;
 
       for (const line of lines) {
@@ -3270,7 +3273,7 @@ Box (10 pçs): ${formatBRL(newBoxPrice)}`);
             <td class="p-3 text-slate-800 font-bold">${formatBRL(boxTotalValue)}</td>
             <td class="p-3 text-slate-600">${info.completedBoxesCount} fechado(s) • Ativas: ${info.total}</td>
             <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
-              <button type="button" onclick="editProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${Number(p.fullPrice || 0)}, ${boxTotalValue})"
+              <button type="button" onclick="editProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${Number(p.fullPrice || 0)}, ${boxTotalValue}, ${Number(p.depositPrice || 0)})"
                 class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold">
                 Editar Valores
               </button>
