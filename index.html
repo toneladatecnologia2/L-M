@@ -47,7 +47,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
-              <span>Reservas de Segunda 00:00 até Sábado 15:00 (mín. 3 peças)</span>
+              <span>Reservas de Segunda 00:00 até Sábado 15:00 (sem pedido mínimo)</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
@@ -278,7 +278,7 @@
             <span id="heroCycleTag" class="px-2 h-7 rounded-lg bg-blue-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">#01</span>
             <div>
               <h3 class="font-bold text-sm text-blue-950">Ciclo Semanal (Seg 00:00 a Sáb 15:00)</h3>
-              <p class="text-xs text-slate-600 mt-0.5">Pedido mínimo de <strong>3 peças</strong> (sinal). Escolha o <strong>Laboratório</strong> aberto na semana abaixo para filtrar os produtos.</p>
+              <p class="text-xs text-slate-600 mt-0.5">Sem pedido mínimo (reserve a partir de <strong>1 peça</strong>). Escolha o <strong>Laboratório</strong> aberto na semana abaixo para filtrar os produtos.</p>
             </div>
           </div>
           <div class="bg-white border border-blue-100 rounded-xl p-4 flex items-start gap-3 shadow-sm">
@@ -292,7 +292,7 @@
             <span class="w-7 h-7 rounded-lg bg-sky-100 text-blue-700 font-bold text-sm flex items-center justify-center shrink-0">📦</span>
             <div>
               <h3 class="font-bold text-sm text-blue-950">Taxa de Manuseio e Embalo (Não é Frete)</h3>
-              <p class="text-xs text-slate-600 mt-0.5">Cobrada na quitação sobre os itens fechados: 1 a 9 peças <strong>R$ 69,99</strong> • 10+ peças <strong>R$ 98,99</strong>. <em>Não inclui envio/frete.</em></p>
+              <p class="text-xs text-slate-600 mt-0.5">Definida e lançada individualmente na conta pelo administrador na quitação. <em>Não inclui envio/frete.</em></p>
             </div>
           </div>
         </div>
@@ -368,7 +368,7 @@
           </div>
           <div>
             <p class="text-xs text-sky-300 font-semibold">
-              <span id="floatingCartPieces">0</span> peça(s) • <span id="floatingCartMinInfo">Mínimo 3 peças</span>
+              <span id="floatingCartPieces">0</span> peça(s) no carrinho
             </p>
             <p class="text-sm sm:text-base font-extrabold text-white">
               Total dos Sinais PIX: <span id="floatingCartTotal" class="text-emerald-400">R$ 0,00</span>
@@ -922,7 +922,7 @@
 
     const BRAND_NAME = "L&M Peptídeos";
     const STORAGE_PREFIX = "lm_peptideos";
-    const MIN_PIECES = 3;
+    const MIN_PIECES = 1;
     const RATEIO_01_MONDAY_MS = new Date(2026, 10, 23, 0, 0, 0, 0).getTime();
 
     let products = [];
@@ -976,10 +976,12 @@
       );
     }
 
-    function calculateHandlingFee(readyPiecesCount) {
+    function calculateHandlingFee(readyPiecesCount, userObj = null) {
       if (readyPiecesCount <= 0) return 0;
-      if (readyPiecesCount <= 9) return 69.99;
-      return 98.99;
+      if (userObj && userObj.customHandlingFee !== undefined && userObj.customHandlingFee !== null && userObj.customHandlingFee !== "") {
+        return Math.max(0, Number(userObj.customHandlingFee) || 0);
+      }
+      return 0;
     }
 
     function getBrazilDate() {
@@ -1485,13 +1487,13 @@
         items.push({ product: p, qty: count, subtotalDeposit, subtotalFull });
       });
 
-      const meetsMinPieces = totalPieces >= MIN_PIECES;
-      const missingPieces = Math.max(0, MIN_PIECES - totalPieces);
+      const meetsMinPieces = totalPieces >= 1;
+      const missingPieces = 0;
       return { items, totalPieces, totalDeposit, totalFull, meetsMinPieces, missingPieces };
     }
 
     function updateCartUI() {
-      const { totalPieces, totalDeposit, meetsMinPieces, missingPieces } = getCartSummary();
+      const { totalPieces, totalDeposit } = getCartSummary();
       const headerBadge = document.getElementById("headerCartCount");
       const floatingBar = document.getElementById("floatingCartBar");
       const canSeeCatalog = Boolean(currentUser || currentAdmin);
@@ -1503,10 +1505,6 @@
         if (totalPieces > 0 && canSeeCatalog && !paused) {
           floatingBar.classList.remove("hidden");
           document.getElementById("floatingCartPieces").textContent = totalPieces;
-          const infoEl = document.getElementById("floatingCartMinInfo");
-          if (infoEl) {
-            infoEl.textContent = meetsMinPieces ? "Pedido mínimo atingido ✓" : `Faltam ${missingPieces} pç(s) p/ mínimo de ${MIN_PIECES}`;
-          }
           document.getElementById("floatingCartTotal").textContent = formatBRL(totalDeposit);
         } else {
           floatingBar.classList.add("hidden");
@@ -1581,7 +1579,7 @@
             <p class="text-xs text-slate-600 max-w-sm mx-auto">
               ${paused
                 ? `Novas compras ficam pausadas após Sábado às 15:00 e no Domingo, reabrindo na Segunda-feira às 00:00 (${currentCycle.shortTitle}).`
-                : `Escolha no mínimo <strong>3 peças</strong> (podendo misturar produtos e laboratórios) para liberar o fechamento e gerar o PIX único dos sinais.`
+                : `Escolha a partir de <strong>1 peça</strong> (podendo misturar produtos e laboratórios) para liberar o fechamento e gerar o PIX único dos sinais.`
               }
             </p>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
@@ -1614,17 +1612,7 @@
           <span class="text-slate-600">${paused ? 'Reabre Segunda 00:00' : 'Compras abertas até Sábado 15:00'}</span>
         </div>
 
-        ${!paused && !summary.meetsMinPieces ? `
-          <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3.5 text-xs flex items-start gap-2.5">
-            <span class="text-base leading-none">⚠️</span>
-            <div>
-              <p class="font-bold">Pedido mínimo de 3 peças não atingido!</p>
-              <p class="mt-0.5">
-                Você selecionou <strong>${summary.totalPieces} peça(s)</strong>. Adicione mais <strong>${summary.missingPieces} peça(s)</strong> para liberar o pagamento dos sinais.
-              </p>
-            </div>
-          </div>
-        ` : ''}
+
 
         <div class="space-y-2.5">
           ${summary.items.map(({ product: p, qty, subtotalDeposit }) => {
@@ -1722,8 +1710,6 @@
           }">
           ${paused
             ? `Compras pausadas (Reabre Segunda 00:00 — ${currentCycle.shortTitle})`
-            : !summary.meetsMinPieces
-            ? `Adicione mais ${summary.missingPieces} peça(s) para atingir o mínimo de 3 peças`
             : `Já fiz o pagamento de ${formatBRL(summary.totalDeposit)} / Confirmar no ${currentCycle.shortTitle}`
           }
         </button>
@@ -2191,14 +2177,15 @@ Total de Boxes Fechados neste ciclo: ${completedBoxesReport.length}
         (a.productName || "").localeCompare((b.productName || ""), "pt-BR", { sensitivity: "base" })
       );
       const netProductsRemaining = Math.max(0, totalClosedRemaining - totalRetainedCredit);
-      const settlementHandlingFee = calculateHandlingFee(readyToPayRes.length);
+      const hasCustomHandling = user && user.customHandlingFee !== undefined && user.customHandlingFee !== null && user.customHandlingFee !== "";
+      const settlementHandlingFee = calculateHandlingFee(readyToPayRes.length, user);
       const netToPayWithHandling = readyToPayRes.length > 0 ? Number((netProductsRemaining + settlementHandlingFee).toFixed(2)) : 0;
 
       return {
         activeRes, paidRes, readyToPayRes, waitingBoxRes, cancelledRes, groupedByProduct,
         totalDepositsPaidActive, totalShippingPaidActive, totalFullActiveValue,
         totalPaidIntegralAmount, totalRetainedCredit, totalClosedRemaining,
-        settlementHandlingFee, netProductsRemaining, netToPayWithHandling
+        settlementHandlingFee, hasCustomHandling, netProductsRemaining, netToPayWithHandling
       };
     }
 
@@ -2591,7 +2578,7 @@ Deseja confirmar?`
       document.getElementById("myOrdersSubtitle").textContent = `${currentUser.name} • ${currentUser.email} • ${currentUser.phone}`;
       const summary = getClientFinancialSummary(currentUser);
       const readyCount = summary.readyToPayRes.length;
-      const handlingTierLabel = readyCount <= 9 ? "1 a 9 peças habilitadas" : "10 ou mais peças habilitadas";
+      const handlingTierLabel = summary.hasCustomHandling ? "valor definido pelo administrador" : "aguardando definição pelo administrador";
 
       if (activeClientPortalTab === "summary") {
         const pixNetPayload = (storeConfig.pixKey && summary.netToPayWithHandling > 0)
@@ -2676,11 +2663,16 @@ Deseja confirmar?`
                 </div>
               ` : ''}
 
+              ${!summary.hasCustomHandling ? `
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-900">
+                  <strong>⏳ Taxa de Manuseio e Embalo:</strong> Ainda não lançada pelo administrador na sua conta (atualmente <strong>R$ 0,00</strong>). Caso queira aguardar o lançamento antes de quitar, consulte o administrador.
+                </div>
+              ` : ''}
               <label class="flex items-start gap-3 bg-white border border-blue-200 rounded-xl p-3.5 cursor-pointer select-none">
                 <input id="settlementTermCheckbox" type="checkbox" ${acceptedSettlementTerms ? 'checked' : ''} onchange="toggleSettlementTerm(this.checked)"
                   class="mt-0.5 w-4 h-4 rounded text-blue-600 shrink-0" />
                 <span class="text-xs text-slate-700 leading-relaxed">
-                  <strong>Termo de Aceite — Taxa de Manuseio e Embalo:</strong> Concordo com a taxa de <strong>${formatBRL(summary.settlementHandlingFee)}</strong> referente exclusivamente ao manuseio e embalo interno (<strong>NÃO referente a frete ou envio</strong>).
+                  <strong>Termo de Aceite — Taxa de Manuseio e Embalo:</strong> Estou ciente da taxa de manuseio e embalo lançada pelo administrador no valor de <strong>${formatBRL(summary.settlementHandlingFee)}</strong> (<strong>NÃO referente a frete ou envio</strong>).
                 </span>
               </label>
 
@@ -2822,10 +2814,21 @@ ${itemsBulletList}
 
         return `
           <div class="bg-white border border-amber-300 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
-            <div class="space-y-1 flex-1 text-xs">
+            <div class="space-y-1.5 flex-1 text-xs">
               <h4 class="font-bold text-blue-950 text-sm">${u.name} (${readyCount} pçs)</h4>
               <p class="text-slate-600">WhatsApp: <strong>${u.phone}</strong> • ${u.email}</p>
-              <p class="text-emerald-700 font-extrabold">Total Devido: ${formatBRL(summary.netToPayWithHandling)}</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-slate-600 font-semibold">📦 Taxa Manuseio/Embalo (R$):</span>
+                <input id="admin-unpaid-fee-${u.id}" type="number" step="0.01" min="0"
+                  value="${summary.hasCustomHandling ? Number(u.customHandlingFee).toFixed(2) : ''}"
+                  placeholder="Ex: 69.99"
+                  class="w-28 bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-2 py-1 text-xs font-semibold outline-none" />
+                <button type="button" onclick="adminSetClientHandlingFee('${u.id}', '${(u.name || '').replace(/'/g, "")}', 'admin-unpaid-fee-${u.id}')"
+                  class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-semibold text-[11px]">
+                  Lançar Taxa
+                </button>
+              </div>
+              <p class="text-emerald-700 font-extrabold pt-0.5">Total Devido: ${formatBRL(summary.netToPayWithHandling)}</p>
             </div>
             <a href="https://wa.me/${waPhone}?text=${wppMessage}" target="_blank"
               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shrink-0">
@@ -3036,6 +3039,25 @@ ${itemsBulletList}
       await logAdminAudit("Excluiu reserva", `Cliente: ${clientName} | ${productName}`);
     };
 
+    window.adminSetClientHandlingFee = async function (userId, clientName, inputIdOverride = null) {
+      const inputEl = document.getElementById(inputIdOverride || `admin-handling-fee-${userId}`);
+      if (!inputEl) return;
+      const rawVal = inputEl.value.trim();
+      const feeValue = rawVal === "" ? 0 : Number(rawVal.replace(",", "."));
+      if (isNaN(feeValue) || feeValue < 0) {
+        alert("Informe um valor válido para a taxa de manuseio e embalo (ex: 69.99 ou 0).");
+        return;
+      }
+
+      await updateDoc(doc(db, COL.users, userId), {
+        customHandlingFee: Number(feeValue.toFixed(2)),
+        handlingFeeUpdatedAtMs: Date.now(),
+        handlingFeeUpdatedBy: currentAdmin ? currentAdmin.name : "Admin"
+      });
+      await logAdminAudit("Definiu Taxa de Manuseio e Embalo", `Cliente: ${clientName} | Valor: ${formatBRL(feeValue)}`);
+      alert(`Taxa de Manuseio e Embalo de ${formatBRL(feeValue)} salva na conta de ${clientName}!`);
+    };
+
     window.renderAdminClients = function () {
       const container = document.getElementById("adminClientsList");
       if (!container) return;
@@ -3062,7 +3084,24 @@ ${itemsBulletList}
               </div>
               <div class="text-right text-xs">
                 <p class="text-slate-600">Sinais: <strong class="text-blue-600">${formatBRL(summary.totalDepositsPaidActive)}</strong></p>
+                <p class="text-slate-600">Taxa Manuseio/Embalo: <strong class="text-blue-700">${formatBRL(summary.settlementHandlingFee)}</strong> ${summary.hasCustomHandling ? '<span class="text-[10px] text-emerald-700">(Definida)</span>' : '<span class="text-[10px] text-amber-700">(Não definida)</span>'}</p>
                 <p class="text-emerald-700 font-bold">Líquido a Cobrar: ${formatBRL(summary.netToPayWithHandling)}</p>
+              </div>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-200 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <label for="admin-handling-fee-${u.id}" class="font-semibold text-blue-950">
+                📦 Taxa de Manuseio e Embalo na Conta (R$):
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="admin-handling-fee-${u.id}" type="number" step="0.01" min="0"
+                  value="${summary.hasCustomHandling ? Number(u.customHandlingFee).toFixed(2) : ''}"
+                  placeholder="Ex: 69.99"
+                  class="w-32 bg-white border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none" />
+                <button type="button" onclick="adminSetClientHandlingFee('${u.id}', '${(u.name || '').replace(/'/g, "")}')"
+                  class="px-3 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-semibold text-xs">
+                  Salvar Taxa na Conta
+                </button>
               </div>
             </div>
 
