@@ -79,7 +79,7 @@
           Compre agora sem esperar fechar Box!
         </h2>
         <p class="text-sm text-blue-100 leading-relaxed">
-          Na <strong>Venda Direta</strong> você escolhe a quantidade desejada (Unitário ou Box fechado) dos laboratórios abertos, gera o PIX na hora ou finaliza direto com nossa equipe pelo WhatsApp.
+          Na <strong>Venda Direta</strong> você escolhe a quantidade desejada (Unitário ou Box fechado) com tabela própria de pronta entrega dos laboratórios abertos, gera o PIX na hora ou finaliza direto com nossa equipe pelo WhatsApp.
         </p>
       </div>
 
@@ -121,8 +121,8 @@
     </div>
 
     <div id="emptyState" class="hidden text-center py-16 bg-white border border-blue-100 rounded-2xl shadow-sm">
-      <p class="text-blue-950 font-bold text-base">Nenhum produto encontrado</p>
-      <p class="text-slate-500 text-sm mt-1">Selecione outro laboratório aberto ou ajuste os filtros.</p>
+      <p class="text-blue-950 font-bold text-base">Nenhum produto disponível na Venda Direta neste filtro</p>
+      <p class="text-slate-500 text-sm mt-1">Selecione outro laboratório aberto ou cadastre os valores de Venda Direta no painel Admin.</p>
     </div>
 
     <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
@@ -168,35 +168,114 @@
     </div>
   </div>
 
-  <!-- MODAL ADMIN RÁPIDO (CONTROLE DE LABORATÓRIOS E VALORES) -->
+  <!-- MODAL ADMIN VENDA DIRETA (VALORES INDEPENDENTES DO RATEIO, SEM SENHA PARA PREÇOS) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white border border-blue-100 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-white border border-blue-100 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-blue-950 text-white shrink-0">
-        <h2 class="text-base font-bold">Gestão Rápida Admin — L&M Peptídeos</h2>
-        <button type="button" onclick="closeAdminModal()" class="text-blue-200 hover:text-white text-2xl leading-none">&times;</button>
+        <div>
+          <h2 class="text-base font-bold">Gestão Admin — Venda Direta (L&M Peptídeos)</h2>
+          <p class="text-[11px] text-sky-300">Produtos e laboratórios são compartilhados com o Rateio, mas os preços da Venda Direta são 100% independentes.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs">
+            Sair
+          </button>
+          <button type="button" onclick="closeAdminModal()" class="text-blue-200 hover:text-white text-2xl leading-none">&times;</button>
+        </div>
       </div>
 
       <div id="adminLoginView" class="p-8 max-w-sm mx-auto w-full space-y-3">
-        <p class="text-xs text-slate-600 text-center">Entre com suas credenciais de Administrador (ou acesse o <a href="index.html" class="text-blue-600 font-bold underline">Painel Completo no Rateio</a>).</p>
+        <p class="text-xs text-slate-600 text-center">Entre com suas credenciais de Administrador para gerenciar os preços exclusivos da Venda Direta.</p>
         <input id="adminEmailInput" type="email" value="admin@rateio.com" placeholder="E-mail Admin" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm outline-none" />
         <input id="adminPasswordInput" type="password" placeholder="Senha Admin" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm outline-none" />
         <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm">Entrar</button>
       </div>
 
-      <div id="adminDashboardView" class="hidden flex-1 min-h-0 overflow-y-auto p-6 space-y-5 custom-scrollbar">
-        <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs">
-          <span>Para cadastro em lote, relatórios e auditoria completa, acesse o painel do Rateio.</span>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Ir p/ Painel Rateio &rarr;</a>
+      <div id="adminDashboardView" class="hidden flex-1 min-h-0 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-slate-50/50">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs">
+          <div class="text-blue-950">
+            <strong>Tabela Exclusiva de Venda Direta:</strong> Cadastre ou altere os preços abaixo livremente (sem pedir senha). Os valores do <strong>Rateio</strong> não sofrem nenhuma alteração.
+          </div>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0">Ir p/ Painel Rateio &rarr;</a>
         </div>
 
-        <div>
-          <h3 class="font-bold text-blue-950 text-sm mb-2">🧪 Abrir / Fechar Laboratórios na Semana</h3>
-          <div id="quickLabsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <!-- Cadastrar Novo Produto Compartilhado direto na Venda Direta -->
+        <form onsubmit="addDirectProduct(event)" class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+          <h3 class="font-bold text-blue-950 text-sm">+ Cadastrar Novo Produto (Compartilhado com Laboratórios, Preço Exclusivo Venda Direta)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nome do Produto *</label>
+              <input id="vdProdName" type="text" required placeholder="Ex: Tirzepatida 15mg"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-blue-700 mb-1">Laboratório *</label>
+              <select id="vdProdLabSelect" required
+                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none">
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Unitário Venda Direta (R$) *</label>
+              <input id="vdProdUnit" type="number" step="0.01" min="0" required placeholder="Ex: 420.00"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Box (10 pçs) Venda Direta (R$)</label>
+              <input id="vdProdBox" type="number" step="0.01" min="0" placeholder="Ex: 3800.00 (opcional)"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 items-end">
+            <div class="flex-1 w-full">
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria</label>
+              <input id="vdProdCategory" type="text" placeholder="Ex: Peptídeos, Insumos..."
+                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+            </div>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0">
+              Salvar na Venda Direta
+            </button>
+          </div>
+        </form>
+
+        <!-- Laboratórios Compartilhados -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-blue-950 text-sm">🧪 Laboratórios Compartilhados (Abrir / Fechar na Semana)</h3>
+            <form onsubmit="addQuickLaboratory(event)" class="flex gap-2">
+              <input id="vdNewLabName" type="text" required placeholder="Novo laboratório..."
+                class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs outline-none" />
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs">+ Criar Lab</button>
+            </form>
+          </div>
+          <div id="quickLabsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
 
-        <div>
-          <h3 class="font-bold text-blue-950 text-sm mb-2">💲 Editar Valores Independentes (Unitário / Box)</h3>
-          <div id="quickProductsList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
+        <!-- Tabela de Preços Exclusivos de Venda Direta -->
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50">
+            <div>
+              <h3 class="font-bold text-blue-950 text-sm">💲 Tabela de Preços — Venda Direta (Independente do Rateio)</h3>
+              <p class="text-[11px] text-slate-500">Produtos sem valor de Venda Direta cadastrado ficam ocultos na loja de Venda Direta até você definir os valores abaixo.</p>
+            </div>
+            <input id="adminVdSearch" type="text" oninput="renderQuickAdmin()" placeholder="Filtrar produto ou laboratório..."
+              class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs outline-none sm:w-64" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="p-3">Produto (Compartilhado)</th>
+                  <th class="p-3">Laboratório</th>
+                  <th class="p-3">Unitário Venda Direta</th>
+                  <th class="p-3">Box (10 pçs) Venda Direta</th>
+                  <th class="p-3">Status Venda Direta</th>
+                  <th class="p-3 text-right">Ações (Sem Senha)</th>
+                </tr>
+              </thead>
+              <tbody id="quickProductsList" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -234,12 +313,25 @@
       storeWhatsapp: "", whatsappGroupUrl: ""
     };
 
-    // cart key: `${productId}__${mode}` where mode is 'UNIT' or 'BOX'
     let directCart = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "_cart") || "{}");
-    let cardMode = {}; // 'UNIT' | 'BOX'
+    let cardMode = {};
     let cardQty = {};
 
     const formatBRL = (val) => Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function getDirectUnitPrice(p) {
+      const v = Number(p.directUnitPrice || 0);
+      return v > 0 ? v : 0;
+    }
+
+    function getDirectBoxPrice(p) {
+      const v = Number(p.directBoxPrice || 0);
+      return v > 0 ? v : 0;
+    }
+
+    function isAvailableInDirectSale(p) {
+      return getDirectUnitPrice(p) > 0 || getDirectBoxPrice(p) > 0;
+    }
 
     function getLabById(labId) {
       return laboratories.find(l => l.id === labId) || null;
@@ -286,7 +378,7 @@
     }
     function emvField(id, value) { return `${id}${String(value.length).padStart(2, "0")}${value}`; }
     function normalizeAscii(str, maxLen) {
-      return (str || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").trim().toUpperCase().slice(0, maxLen) || "LMPEPTIDEOS";
+      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").trim().toUpperCase().slice(0, maxLen) || "LMPEPTIDEOS";
     }
     function formatPixKeyForBacen(rawKey, pixType) {
       const trimmed = (rawKey || "").trim();
@@ -327,7 +419,7 @@
 
       const openLabs = laboratories.filter(l => l.isOpen !== false).sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"));
       if (selectedLabId !== "ALL_OPEN" && !openLabs.some(l => l.id === selectedLabId)) selectedLabId = "ALL_OPEN";
-      const openProductsTotal = products.filter(p => isProductLabOpen(p)).length;
+      const openProductsTotal = products.filter(p => isProductLabOpen(p) && isAvailableInDirectSale(p)).length;
 
       let html = `
         <button type="button" onclick="selectLaboratoryFilter('ALL_OPEN')"
@@ -340,7 +432,7 @@
       `;
 
       openLabs.forEach(lab => {
-        const count = products.filter(p => p.laboratoryId === lab.id).length;
+        const count = products.filter(p => (p.laboratoryId === lab.id || (!p.laboratoryId && (p.laboratoryName || "").toLowerCase() === (lab.name || "").toLowerCase())) && isAvailableInDirectSale(p)).length;
         const active = selectedLabId === lab.id;
         html += `
           <button type="button" onclick="selectLaboratoryFilter('${lab.id}')"
@@ -373,7 +465,14 @@
     }
 
     window.addToDirectCart = function (productId) {
-      const mode = cardMode[productId] || "UNIT";
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+      const unitVal = getDirectUnitPrice(p);
+      const boxVal = getDirectBoxPrice(p);
+      let mode = cardMode[productId] || (unitVal > 0 ? "UNIT" : "BOX");
+      if (mode === "UNIT" && unitVal <= 0 && boxVal > 0) mode = "BOX";
+      if (mode === "BOX" && boxVal <= 0 && unitVal > 0) mode = "UNIT";
+
       const qty = cardQty[productId] || 1;
       const key = `${productId}__${mode}`;
       directCart[key] = (directCart[key] || 0) + qty;
@@ -403,9 +502,8 @@
         const p = products.find(item => item.id === productId);
         if (!p) return;
 
-        const unitPrice = mode === "BOX"
-          ? (p.boxPrice !== undefined && p.boxPrice !== null ? Number(p.boxPrice) : Number(p.fullPrice) * 10)
-          : Number(p.fullPrice);
+        const unitPrice = mode === "BOX" ? getDirectBoxPrice(p) : getDirectUnitPrice(p);
+        if (unitPrice <= 0) return;
         const subtotal = unitPrice * count;
         totalCount += count;
         totalAmount += subtotal;
@@ -456,11 +554,7 @@
       const rawPhone = (storeConfig.storeWhatsapp || "").replace(/\D/g, "");
       const waPhone = rawPhone.startsWith("55") ? rawPhone : `55${rawPhone}`;
       const waUrl = rawPhone
-        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(`Olá *${BRAND_NAME}*! Gostaria de finalizar meu pedido de *Venda Direta*:
-
-${itemsLines}
-
-*Total: ${formatBRL(summary.totalAmount)}*`)}`
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(`Olá *${BRAND_NAME}*! Gostaria de finalizar meu pedido de *Venda Direta*:\n\n${itemsLines}\n\n*Total: ${formatBRL(summary.totalAmount)}*`)}`
         : null;
 
       body.innerHTML = `
@@ -517,7 +611,13 @@ ${itemsLines}
       const sorted = [...products].sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"));
       const filtered = sorted.filter(p => {
         if (!isProductLabOpen(p)) return false;
-        if (selectedLabId !== "ALL_OPEN" && p.laboratoryId !== selectedLabId) return false;
+        if (!isAvailableInDirectSale(p)) return false;
+        if (selectedLabId !== "ALL_OPEN") {
+          const selLab = getLabById(selectedLabId);
+          const matchById = p.laboratoryId === selectedLabId;
+          const matchByName = selLab && !p.laboratoryId && (p.laboratoryName || "").toLowerCase() === (selLab.name || "").toLowerCase();
+          if (!matchById && !matchByName) return false;
+        }
         if (search && !p.name.toLowerCase().includes(search) && !(p.category || "").toLowerCase().includes(search)) return false;
         if (cat !== "ALL" && p.category !== cat) return false;
         return true;
@@ -531,10 +631,13 @@ ${itemsLines}
       empty.classList.add("hidden");
 
       grid.innerHTML = filtered.map(p => {
-        const mode = cardMode[p.id] || "UNIT";
+        const unitVal = getDirectUnitPrice(p);
+        const boxVal = getDirectBoxPrice(p);
+        let mode = cardMode[p.id] || (unitVal > 0 ? "UNIT" : "BOX");
+        if (mode === "UNIT" && unitVal <= 0 && boxVal > 0) mode = "BOX";
+        if (mode === "BOX" && boxVal <= 0 && unitVal > 0) mode = "UNIT";
+
         const qty = cardQty[p.id] || 1;
-        const unitVal = Number(p.fullPrice || 0);
-        const boxVal = p.boxPrice !== undefined && p.boxPrice !== null ? Number(p.boxPrice) : unitVal * 10;
         const activePrice = mode === "BOX" ? boxVal : unitVal;
         const labName = getProductLabName(p);
 
@@ -551,18 +654,22 @@ ${itemsLines}
                 <h3 class="font-extrabold text-blue-950 text-base leading-snug mt-0.5">${p.name}</h3>
               </div>
 
-              <!-- Seletor Unitário vs Box -->
-              <div class="mt-3 grid grid-cols-2 gap-2">
-                <button type="button" onclick="setCardMode('${p.id}', 'UNIT')"
-                  class="p-2.5 rounded-xl border text-left transition ${mode === 'UNIT' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400'}">
-                  <span class="block text-[10px] uppercase font-bold opacity-80">Unitário</span>
-                  <span class="block text-sm font-extrabold mt-0.5">${formatBRL(unitVal)}</span>
-                </button>
-                <button type="button" onclick="setCardMode('${p.id}', 'BOX')"
-                  class="p-2.5 rounded-xl border text-left transition ${mode === 'BOX' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400'}">
-                  <span class="block text-[10px] uppercase font-bold opacity-80">Box (10 pçs)</span>
-                  <span class="block text-sm font-extrabold mt-0.5">${formatBRL(boxVal)}</span>
-                </button>
+              <!-- Seletor Unitário vs Box (Valores exclusivos de Venda Direta) -->
+              <div class="mt-3 grid ${unitVal > 0 && boxVal > 0 ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+                ${unitVal > 0 ? `
+                  <button type="button" onclick="setCardMode('${p.id}', 'UNIT')"
+                    class="p-2.5 rounded-xl border text-left transition ${mode === 'UNIT' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400'}">
+                    <span class="block text-[10px] uppercase font-bold opacity-80">Unitário</span>
+                    <span class="block text-sm font-extrabold mt-0.5">${formatBRL(unitVal)}</span>
+                  </button>
+                ` : ''}
+                ${boxVal > 0 ? `
+                  <button type="button" onclick="setCardMode('${p.id}', 'BOX')"
+                    class="p-2.5 rounded-xl border text-left transition ${mode === 'BOX' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400'}">
+                    <span class="block text-[10px] uppercase font-bold opacity-80">Box (10 pçs)</span>
+                    <span class="block text-sm font-extrabold mt-0.5">${formatBRL(boxVal)}</span>
+                  </button>
+                ` : ''}
               </div>
             </div>
 
@@ -586,68 +693,193 @@ ${itemsLines}
       }).join("");
     };
 
-    // Admin rápido
+    // Admin Venda Direta
     window.openAdminModal = () => document.getElementById("adminModal").classList.remove("hidden");
     window.closeAdminModal = () => document.getElementById("adminModal").classList.add("hidden");
 
-    window.loginAdmin = function () {
+    function updateAdminStateUI() {
+      const loginView = document.getElementById("adminLoginView");
+      const dashView = document.getElementById("adminDashboardView");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+      if (currentAdmin) {
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        renderQuickAdmin();
+      } else {
+        loginView.classList.remove("hidden");
+        dashView.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    }
+
+    window.loginAdmin = async function () {
       const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
       const pass = document.getElementById("adminPasswordInput").value;
-      const found = admins.find(a => (a.email || "").toLowerCase() === email && a.password === pass);
+      let found = admins.find(a => (a.email || "").toLowerCase() === email && a.password === pass);
+
+      if (!found && admins.length === 0 && email === "admin@rateio.com" && pass === "admin123") {
+        const docRef = await addDoc(collection(db, "admins"), {
+          name: "Admin Principal", email: "admin@rateio.com", password: "admin123", isMaster: true, createdAtMs: Date.now()
+        });
+        found = { id: docRef.id, name: "Admin Principal", email: "admin@rateio.com", password: "admin123" };
+      }
+
       if (!found) { alert("Credenciais inválidas!"); return; }
       currentAdmin = found;
-      document.getElementById("adminLoginView").classList.add("hidden");
-      document.getElementById("adminDashboardView").classList.remove("hidden");
-      renderQuickAdmin();
+      localStorage.setItem("lm_peptideos_admin_id", found.id);
+      updateAdminStateUI();
+    };
+
+    window.logoutAdmin = function () {
+      currentAdmin = null;
+      localStorage.removeItem("lm_peptideos_admin_id");
+      updateAdminStateUI();
+    };
+
+    window.addQuickLaboratory = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("vdNewLabName").value.trim();
+      if (!name) return;
+      if (laboratories.some(l => (l.name || "").toLowerCase() === name.toLowerCase())) {
+        alert("Este laboratório já existe!");
+        return;
+      }
+      await addDoc(collection(db, "laboratories"), {
+        name, description: "", isOpen: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
+      });
+      e.target.reset();
     };
 
     window.toggleLabQuick = async function (labId, currentOpen) {
       await updateDoc(doc(db, "laboratories", labId), { isOpen: !currentOpen });
     };
 
-    window.editProductQuick = async function (productId, prodName, currentUnit, currentBox) {
-      const u = prompt(`Novo VALOR UNITÁRIO para "${prodName}":`, Number(currentUnit).toFixed(2));
-      if (u === null) return;
-      const b = prompt(`Novo VALOR DO BOX (10 pçs) para "${prodName}":`, Number(currentBox).toFixed(2));
-      if (b === null) return;
-      const nu = Number(u.replace(",", "."));
-      const nb = Number(b.replace(",", "."));
-      if (nu > 0 && nb > 0) await updateDoc(doc(db, "products", productId), { fullPrice: nu, boxPrice: nb });
+    window.addDirectProduct = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("vdProdName").value.trim();
+      const laboratoryId = document.getElementById("vdProdLabSelect").value;
+      const labObj = getLabById(laboratoryId);
+      const laboratoryName = labObj ? labObj.name : "Geral";
+      const directUnitPrice = Number(document.getElementById("vdProdUnit").value || 0);
+      const directBoxPrice = Number(document.getElementById("vdProdBox").value || 0);
+      const category = document.getElementById("vdProdCategory").value.trim() || "Geral";
+
+      if (!laboratoryId) { alert("Selecione um laboratório!"); return; }
+      if (directUnitPrice <= 0 && directBoxPrice <= 0) {
+        alert("Informe pelo menos o Valor Unitário ou o Valor do Box na Venda Direta!");
+        return;
+      }
+
+      await addDoc(collection(db, "products"), {
+        name,
+        laboratoryId,
+        laboratoryName,
+        category,
+        directUnitPrice: directUnitPrice > 0 ? directUnitPrice : 0,
+        directBoxPrice: directBoxPrice > 0 ? directBoxPrice : 0,
+        depositPrice: 0,
+        fullPrice: 0,
+        boxPrice: 0,
+        createdAt: serverTimestamp()
+      });
+
+      e.target.reset();
+      alert(`Produto "${name}" cadastrado com valores exclusivos da Venda Direta!`);
     };
 
-    function renderQuickAdmin() {
+    // Edição de valores da Venda Direta SEM pedir senha e SEM alterar os valores do Rateio
+    window.editDirectProductPrice = async function (productId, prodName, currentDirectUnit, currentDirectBox) {
+      const u = prompt(
+        `Definir VALOR UNITÁRIO exclusivo da VENDA DIRETA para "${prodName}"\n(Digite 0 para desativar compra unitária na Venda Direta):`,
+        Number(currentDirectUnit || 0).toFixed(2)
+      );
+      if (u === null) return;
+      const nu = Number(u.replace(",", ".").trim());
+      if (isNaN(nu) || nu < 0) { alert("Valor unitário inválido!"); return; }
+
+      const b = prompt(
+        `Definir VALOR DO BOX (10 pçs) exclusivo da VENDA DIRETA para "${prodName}"\n(Digite 0 para desativar compra de Box na Venda Direta):`,
+        Number(currentDirectBox || 0).toFixed(2)
+      );
+      if (b === null) return;
+      const nb = Number(b.replace(",", ".").trim());
+      if (isNaN(nb) || nb < 0) { alert("Valor do Box inválido!"); return; }
+
+      await updateDoc(doc(db, "products", productId), {
+        directUnitPrice: nu,
+        directBoxPrice: nb
+      });
+    };
+
+    window.renderQuickAdmin = function () {
       const labsEl = document.getElementById("quickLabsList");
       const prodsEl = document.getElementById("quickProductsList");
+      const labSelect = document.getElementById("vdProdLabSelect");
+
+      const sortedLabs = [...laboratories].sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"));
+      if (labSelect) {
+        const cur = labSelect.value;
+        labSelect.innerHTML = `<option value="">-- Selecione o Laboratório --</option>` +
+          sortedLabs.map(l => `<option value="${l.id}">${l.name} (${l.isOpen !== false ? 'Aberto' : 'Fechado'})</option>`).join("");
+        if (sortedLabs.some(l => l.id === cur)) labSelect.value = cur;
+      }
+
       if (labsEl) {
-        labsEl.innerHTML = laboratories.map(l => {
+        labsEl.innerHTML = sortedLabs.map(l => {
           const open = l.isOpen !== false;
           return `
-            <div class="p-3 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
+            <div class="p-3 border border-slate-200 rounded-xl flex items-center justify-between text-xs bg-slate-50">
               <span class="font-bold text-blue-950">🧪 ${l.name}</span>
               <button type="button" onclick="toggleLabQuick('${l.id}', ${open})"
-                class="px-3 py-1 rounded-lg font-bold ${open ? 'bg-amber-100 text-amber-900' : 'bg-emerald-600 text-white'}">
-                ${open ? 'Fechar' : 'Abrir'}
+                class="px-3 py-1 rounded-lg font-bold ${open ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-emerald-600 text-white'}">
+                ${open ? 'Fechar na Semana' : 'Abrir na Semana'}
               </button>
             </div>
           `;
         }).join("");
       }
+
       if (prodsEl) {
-        prodsEl.innerHTML = products.map(p => {
-          const bVal = p.boxPrice !== undefined ? Number(p.boxPrice) : Number(p.fullPrice) * 10;
+        const q = (document.getElementById("adminVdSearch")?.value || "").toLowerCase().trim();
+        const sortedProds = [...products]
+          .sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"))
+          .filter(p => !q || (p.name || "").toLowerCase().includes(q) || getProductLabName(p).toLowerCase().includes(q));
+
+        if (sortedProds.length === 0) {
+          prodsEl.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">Nenhum produto encontrado.</td></tr>`;
+          return;
+        }
+
+        prodsEl.innerHTML = sortedProds.map(p => {
+          const dUnit = getDirectUnitPrice(p);
+          const dBox = getDirectBoxPrice(p);
+          const activeInVd = dUnit > 0 || dBox > 0;
+          const labName = getProductLabName(p);
+
           return `
-            <div class="p-3 flex items-center justify-between text-xs">
-              <div>
-                <span class="font-bold text-blue-950">${p.name}</span>
-                <span class="text-slate-500 ml-2">Unit: ${formatBRL(p.fullPrice)} | Box: ${formatBRL(bVal)}</span>
-              </div>
-              <button type="button" onclick="editProductQuick('${p.id}', '${p.name.replace(/'/g, "")}', ${p.fullPrice}, ${bVal})"
-                class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 font-semibold">Editar Valores</button>
-            </div>
+            <tr class="${activeInVd ? 'bg-white' : 'bg-slate-50/70'}">
+              <td class="p-3 font-bold text-blue-950">${p.name}</td>
+              <td class="p-3 text-slate-600 font-semibold">🧪 ${labName}</td>
+              <td class="p-3 font-bold ${dUnit > 0 ? 'text-blue-700' : 'text-slate-400'}">${dUnit > 0 ? formatBRL(dUnit) : 'Não definido'}</td>
+              <td class="p-3 font-bold ${dBox > 0 ? 'text-blue-950' : 'text-slate-400'}">${dBox > 0 ? formatBRL(dBox) : 'Não definido'}</td>
+              <td class="p-3">
+                ${activeInVd
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ativo na Venda Direta</span>`
+                  : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Oculto (Sem preço VD)</span>`
+                }
+              </td>
+              <td class="p-3 text-right whitespace-nowrap">
+                <button type="button" onclick="editDirectProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${dUnit}, ${dBox})"
+                  class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px]">
+                  Definir / Editar Valores VD
+                </button>
+              </td>
+            </tr>
           `;
         }).join("");
       }
-    }
+    };
 
     onSnapshot(doc(db, "config", "store"), (snap) => {
       if (snap.exists()) storeConfig = { ...storeConfig, ...snap.data() };
@@ -656,6 +888,11 @@ ${itemsLines}
 
     onSnapshot(collection(db, "admins"), (snap) => {
       admins = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const savedAdminId = localStorage.getItem("lm_peptideos_admin_id");
+      if (savedAdminId) {
+        currentAdmin = admins.find(a => a.id === savedAdminId) || null;
+        updateAdminStateUI();
+      }
     });
 
     onSnapshot(collection(db, "laboratories"), (snap) => {
@@ -668,7 +905,7 @@ ${itemsLines}
     onSnapshot(collection(db, "products"), (snap) => {
       products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("loadingState").classList.add("hidden");
-      const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort();
+      const cats = [...new Set(products.filter(isAvailableInDirectSale).map(p => p.category).filter(Boolean))].sort();
       document.getElementById("categoryFilter").innerHTML = `<option value="ALL">Todas as Categorias</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
       renderLaboratoriesBar();
       renderDirectCatalog();
