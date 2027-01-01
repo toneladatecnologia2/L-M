@@ -1988,8 +1988,7 @@
 
 `;
         if (completedAlerts.length > 0) msg += `🎉 ITENS HABILITADOS PARA QUITAÇÃO:
-${completedAlerts.join("
-")}
+${completedAlerts.join("\n")}
 
 `;
         alert(msg);
@@ -3001,8 +3000,7 @@ Deseja confirmar?`
         const readyCount = summary.readyToPayRes.length;
         const cleanPhone = (u.phone || "").replace(/\D/g, "");
         const waPhone = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
-        const itemsBulletList = summary.readyToPayRes.map(r => `• ${r.productName}: ${formatBRL(r.remainingValue)}`).join("
-");
+        const itemsBulletList = summary.readyToPayRes.map(r => `• ${r.productName}: ${formatBRL(r.remainingValue)}`).join("\n");
         const wppMessage = encodeURIComponent(
           `Olá ${u.name}!
 
