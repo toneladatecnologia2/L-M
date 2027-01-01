@@ -33,11 +33,9 @@
       color: var(--lm-text) !important;
     }
 
-    /* Scrollbar dourada */
     .custom-scrollbar::-webkit-scrollbar-track { background: #111115 !important; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #b48a1e !important; border-radius: 3px; }
 
-    /* Fundos escuros substituindo fundos claros */
     .bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/70 {
       background-color: #0b0b0e !important;
     }
@@ -56,7 +54,6 @@
       background-color: rgba(212, 175, 55, 0.16) !important;
     }
 
-    /* Gradientes Hero / Welcome Gate em Preto e Ouro */
     #welcomeGateScreen {
       background: radial-gradient(circle at top, #1c170a 0%, #070709 65%) !important;
     }
@@ -69,7 +66,6 @@
       background: linear-gradient(180deg, #120f08 0%, #070709 100%) !important;
     }
 
-    /* Cabeçalhos, barras e botões primários em Ouro Metálico */
     .bg-blue-950 {
       background-color: #14120d !important;
       border-color: var(--lm-border-strong) !important;
@@ -91,7 +87,6 @@
       background-color: rgba(212, 175, 55, 0.18) !important;
     }
 
-    /* Textos em Dourado e Branco */
     .text-blue-950, .text-blue-900, .text-slate-900, .text-slate-800 {
       color: #f8fafc !important;
     }
@@ -107,7 +102,6 @@
     .text-slate-500, .text-slate-400 {
       color: #94a3b8 !important;
     }
-    /* Garantir contraste preto sobre botões dourados */
     .bg-blue-600, .bg-blue-600 span, .bg-blue-600 strong,
     #loggedClientBar .bg-blue-600 {
       color: #09090b !important;
@@ -121,7 +115,6 @@
       color: var(--lm-gold-light) !important;
     }
 
-    /* Bordas douradas sutis */
     .border-blue-100, .border-blue-200, .border-slate-100, .border-slate-200, .border-slate-300, .border-sky-200 {
       border-color: var(--lm-border) !important;
     }
@@ -132,7 +125,6 @@
       --tw-ring-color: rgba(212, 175, 55, 0.45) !important;
     }
 
-    /* Inputs e selects em tema escuro */
     input, select, textarea {
       background-color: #0e0e13 !important;
       color: #f8fafc !important;
@@ -142,7 +134,6 @@
       color: #71717a !important;
     }
 
-    /* Alertas Amber / Emerald adaptados ao fundo escuro */
     .bg-amber-50, .bg-amber-100 {
       background-color: rgba(245, 158, 11, 0.14) !important;
       border-color: rgba(245, 158, 11, 0.4) !important;
@@ -236,7 +227,7 @@
           Compre agora sem esperar fechar Box!
         </h2>
         <p class="text-sm text-blue-100 leading-relaxed">
-          Na <strong>Venda Direta</strong> você escolhe a quantidade desejada (Unitário ou Box fechado) com tabela própria de pronta entrega dos laboratórios abertos, gera o PIX na hora ou finaliza direto com nossa equipe pelo WhatsApp.
+          Na <strong>Venda Direta</strong> você escolhe a quantidade desejada com tabela própria de pronta entrega dos laboratórios habilitados, gera o PIX na hora ou finaliza direto com nossa equipe pelo WhatsApp.
         </p>
       </div>
 
@@ -254,7 +245,7 @@
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div class="bg-white border border-blue-200 rounded-2xl p-4 sm:p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h3 class="text-sm font-extrabold text-blue-950">🧪 Filtrar por Laboratório Disponível</h3>
+        <h3 class="text-sm font-extrabold text-blue-950">🧪 Filtrar por Laboratório Disponível na Venda Direta</h3>
         <span class="text-xs text-slate-500">Clique no laboratório para exibir somente os produtos dele</span>
       </div>
       <div id="laboratoriesSelectorBar" class="flex flex-wrap gap-2.5"></div>
@@ -279,7 +270,7 @@
 
     <div id="emptyState" class="hidden text-center py-16 bg-white border border-blue-100 rounded-2xl shadow-sm">
       <p class="text-blue-950 font-bold text-base">Nenhum produto disponível na Venda Direta neste filtro</p>
-      <p class="text-slate-500 text-sm mt-1">Selecione outro laboratório aberto ou cadastre os valores de Venda Direta no painel Admin.</p>
+      <p class="text-slate-500 text-sm mt-1">Selecione outro laboratório habilitado ou cadastre os valores de Venda Direta no painel Admin.</p>
     </div>
 
     <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
@@ -325,13 +316,13 @@
     </div>
   </div>
 
-  <!-- MODAL ADMIN VENDA DIRETA (VALORES INDEPENDENTES DO RATEIO, SEM SENHA PARA PREÇOS) -->
+  <!-- MODAL ADMIN VENDA DIRETA -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white border border-blue-100 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-blue-950 text-white shrink-0">
         <div>
           <h2 class="text-base font-bold">Gestão Admin — Venda Direta (L&M Peptídeos)</h2>
-          <p class="text-[11px] text-sky-300">Produtos e laboratórios são compartilhados com o Rateio, mas os preços da Venda Direta são 100% independentes.</p>
+          <p class="text-[11px] text-sky-300">Controle quais laboratórios aparecem em cada página e defina preços unitários e opção opcional de Box na Venda Direta.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs">
@@ -342,7 +333,7 @@
       </div>
 
       <div id="adminLoginView" class="p-8 max-w-sm mx-auto w-full space-y-3">
-        <p class="text-xs text-slate-600 text-center">Entre com suas credenciais de Administrador para gerenciar os preços exclusivos da Venda Direta.</p>
+        <p class="text-xs text-slate-600 text-center">Entre com suas credenciais de Administrador para gerenciar a Venda Direta.</p>
         <input id="adminEmailInput" type="email" value="admin@rateio.com" placeholder="E-mail Admin" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm outline-none" />
         <input id="adminPasswordInput" type="password" placeholder="Senha Admin" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm outline-none" />
         <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm">Entrar</button>
@@ -351,15 +342,15 @@
       <div id="adminDashboardView" class="hidden flex-1 min-h-0 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-slate-50/50">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs">
           <div class="text-blue-950">
-            <strong>Tabela Exclusiva de Venda Direta:</strong> Cadastre ou altere os preços abaixo livremente (sem pedir senha). Os valores do <strong>Rateio</strong> não sofrem nenhuma alteração.
+            <strong>Venda Direta Independente:</strong> Por padrão, os produtos exibem apenas o preço unitário. O preço de <strong>Box</strong> só aparecerá na Venda Direta se você marcar a opção de habilitar Box ao cadastrar ou editar o produto.
           </div>
           <a href="index.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0">Ir p/ Painel Rateio &rarr;</a>
         </div>
 
-        <!-- Cadastrar Novo Produto Compartilhado direto na Venda Direta -->
+        <!-- Cadastrar Novo Produto direto na Venda Direta -->
         <form onsubmit="addDirectProduct(event)" class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
-          <h3 class="font-bold text-blue-950 text-sm">+ Cadastrar Novo Produto (Compartilhado com Laboratórios, Preço Exclusivo Venda Direta)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <h3 class="font-bold text-blue-950 text-sm">+ Cadastrar Produto Exclusivo / Pronta Entrega na Venda Direta</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="lg:col-span-2">
               <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nome do Produto *</label>
               <input id="vdProdName" type="text" required placeholder="Ex: Tirzepatida 15mg"
@@ -373,47 +364,61 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Unitário Venda Direta (R$) *</label>
+              <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Preço Unitário Venda Direta (R$) *</label>
               <input id="vdProdUnit" type="number" step="0.01" min="0" required placeholder="Ex: 420.00"
                 class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Box (10 pçs) Venda Direta (R$)</label>
-              <input id="vdProdBox" type="number" step="0.01" min="0" placeholder="Ex: 3800.00 (opcional)"
-                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
-            </div>
           </div>
-          <div class="flex flex-col sm:flex-row gap-3 items-end">
-            <div class="flex-1 w-full">
-              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria</label>
-              <input id="vdProdCategory" type="text" placeholder="Ex: Peptídeos, Insumos..."
-                class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-blue-950">
+                <input id="vdEnableBoxCheckbox" type="checkbox" onchange="toggleNewDirectBoxField(this.checked)" class="w-4 h-4 rounded" />
+                <span>Habilitar opção de Box (10 pçs) na Venda Direta</span>
+              </label>
+
+              <div id="vdNewBoxInputWrapper" class="hidden">
+                <label class="block text-[10px] font-semibold text-emerald-700 mb-0.5">Preço do Box (10 pçs) (R$)</label>
+                <input id="vdProdBox" type="number" step="0.01" min="0" placeholder="Ex: 3800.00"
+                  class="w-40 bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-1.5 text-xs outline-none" />
+              </div>
             </div>
-            <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0">
-              Salvar na Venda Direta
-            </button>
+
+            <div class="flex flex-1 sm:max-w-xs gap-2 items-end">
+              <div class="flex-1">
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Categoria</label>
+                <input id="vdProdCategory" type="text" placeholder="Ex: Peptídeos, Insumos..."
+                  class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+              </div>
+              <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0">
+                Salvar
+              </button>
+            </div>
           </div>
         </form>
 
-        <!-- Laboratórios Compartilhados -->
+        <!-- Laboratórios: Visibilidade Independente por Página -->
         <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-blue-950 text-sm">🧪 Laboratórios Compartilhados (Abrir / Fechar na Semana)</h3>
+            <div>
+              <h3 class="font-bold text-blue-950 text-sm">🧪 Selecionar Laboratórios por Página (Venda Direta vs. Rateio)</h3>
+              <p class="text-[11px] text-slate-500">Marque ou desmarque em qual página cada laboratório deve aparecer.</p>
+            </div>
             <form onsubmit="addQuickLaboratory(event)" class="flex gap-2">
               <input id="vdNewLabName" type="text" required placeholder="Novo laboratório..."
                 class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs outline-none" />
               <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs">+ Criar Lab</button>
             </form>
           </div>
-          <div id="quickLabsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <div id="quickLabsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
 
         <!-- Tabela de Preços Exclusivos de Venda Direta -->
         <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
           <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50">
             <div>
-              <h3 class="font-bold text-blue-950 text-sm">💲 Tabela de Preços — Venda Direta (Independente do Rateio)</h3>
-              <p class="text-[11px] text-slate-500">Produtos sem valor de Venda Direta cadastrado ficam ocultos na loja de Venda Direta até você definir os valores abaixo.</p>
+              <h3 class="font-bold text-blue-950 text-sm">💲 Tabela de Preços — Venda Direta</h3>
+              <p class="text-[11px] text-slate-500">O preço de Box só é exibido ao cliente quando a opção de Box estiver marcada para o produto.</p>
             </div>
             <input id="adminVdSearch" type="text" oninput="renderQuickAdmin()" placeholder="Filtrar produto ou laboratório..."
               class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs outline-none sm:w-64" />
@@ -422,12 +427,12 @@
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
                 <tr>
-                  <th class="p-3">Produto (Compartilhado)</th>
+                  <th class="p-3">Produto</th>
                   <th class="p-3">Laboratório</th>
-                  <th class="p-3">Unitário Venda Direta</th>
-                  <th class="p-3">Box (10 pçs) Venda Direta</th>
+                  <th class="p-3">Unitário VD</th>
+                  <th class="p-3">Opção Box na VD</th>
                   <th class="p-3">Status Venda Direta</th>
-                  <th class="p-3 text-right">Ações (Sem Senha)</th>
+                  <th class="p-3 text-right">Ações</th>
                 </tr>
               </thead>
               <tbody id="quickProductsList" class="divide-y divide-slate-200"></tbody>
@@ -481,24 +486,40 @@
       return v > 0 ? v : 0;
     }
 
+    function isDirectBoxEnabled(p) {
+      return p.directBoxEnabled === true && Number(p.directBoxPrice || 0) > 0;
+    }
+
     function getDirectBoxPrice(p) {
-      const v = Number(p.directBoxPrice || 0);
-      return v > 0 ? v : 0;
+      if (!isDirectBoxEnabled(p)) return 0;
+      return Number(p.directBoxPrice || 0);
     }
 
     function isAvailableInDirectSale(p) {
-      return getDirectUnitPrice(p) > 0 || getDirectBoxPrice(p) > 0;
+      return getDirectUnitPrice(p) > 0 || isDirectBoxEnabled(p);
     }
 
     function getLabById(labId) {
       return laboratories.find(l => l.id === labId) || null;
     }
 
-    function isProductLabOpen(product) {
+    function isLabVisibleInDirect(lab) {
+      if (!lab) return true;
+      if (lab.showInDirect !== undefined) return lab.showInDirect === true;
+      return lab.isOpen !== false;
+    }
+
+    function isLabVisibleInRateio(lab) {
+      if (!lab) return true;
+      if (lab.showInRateio !== undefined) return lab.showInRateio === true;
+      return lab.isOpen !== false;
+    }
+
+    function isProductLabOpenInDirect(product) {
       if (!product.laboratoryId) return true;
       const lab = getLabById(product.laboratoryId);
       if (!lab) return true;
-      return lab.isOpen !== false;
+      return isLabVisibleInDirect(lab);
     }
 
     function getProductLabName(product) {
@@ -508,6 +529,13 @@
       }
       return product.laboratoryName || "Geral";
     }
+
+    window.toggleNewDirectBoxField = function (checked) {
+      const wrap = document.getElementById("vdNewBoxInputWrapper");
+      const input = document.getElementById("vdProdBox");
+      if (wrap) wrap.classList.toggle("hidden", !checked);
+      if (!checked && input) input.value = "";
+    };
 
     function updateWhatsappGroupLinksUI() {
       const groupUrl = (storeConfig.whatsappGroupUrl || "").trim();
@@ -524,7 +552,6 @@
       }
     }
 
-    // PIX EMV
     function crc16CCITT(str) {
       let crc = 0xFFFF;
       for (let i = 0; i < str.length; i++) {
@@ -535,7 +562,7 @@
     }
     function emvField(id, value) { return `${id}${String(value.length).padStart(2, "0")}${value}`; }
     function normalizeAscii(str, maxLen) {
-      return (str || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").trim().toUpperCase().slice(0, maxLen) || "LMPEPTIDEOS";
+      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").trim().toUpperCase().slice(0, maxLen) || "LMPEPTIDEOS";
     }
     function formatPixKeyForBacen(rawKey, pixType) {
       const trimmed = (rawKey || "").trim();
@@ -574,9 +601,12 @@
       const bar = document.getElementById("laboratoriesSelectorBar");
       if (!bar) return;
 
-      const openLabs = laboratories.filter(l => l.isOpen !== false).sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"));
+      const openLabs = laboratories
+        .filter(l => isLabVisibleInDirect(l))
+        .sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"));
+
       if (selectedLabId !== "ALL_OPEN" && !openLabs.some(l => l.id === selectedLabId)) selectedLabId = "ALL_OPEN";
-      const openProductsTotal = products.filter(p => isProductLabOpen(p) && isAvailableInDirectSale(p)).length;
+      const openProductsTotal = products.filter(p => isProductLabOpenInDirect(p) && isAvailableInDirectSale(p)).length;
 
       let html = `
         <button type="button" onclick="selectLaboratoryFilter('ALL_OPEN')"
@@ -601,6 +631,10 @@
           </button>
         `;
       });
+
+      if (openLabs.length === 0 && laboratories.length > 0) {
+        html += `<span class="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl font-semibold">Nenhum laboratório habilitado na Venda Direta no momento.</span>`;
+      }
 
       bar.innerHTML = html;
     }
@@ -767,7 +801,7 @@
 
       const sorted = [...products].sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR"));
       const filtered = sorted.filter(p => {
-        if (!isProductLabOpen(p)) return false;
+        if (!isProductLabOpenInDirect(p)) return false;
         if (!isAvailableInDirectSale(p)) return false;
         if (selectedLabId !== "ALL_OPEN") {
           const selLab = getLabById(selectedLabId);
@@ -790,9 +824,11 @@
       grid.innerHTML = filtered.map(p => {
         const unitVal = getDirectUnitPrice(p);
         const boxVal = getDirectBoxPrice(p);
+        const hasBoxOption = isDirectBoxEnabled(p);
+
         let mode = cardMode[p.id] || (unitVal > 0 ? "UNIT" : "BOX");
-        if (mode === "UNIT" && unitVal <= 0 && boxVal > 0) mode = "BOX";
-        if (mode === "BOX" && boxVal <= 0 && unitVal > 0) mode = "UNIT";
+        if (mode === "UNIT" && unitVal <= 0 && hasBoxOption) mode = "BOX";
+        if (mode === "BOX" && !hasBoxOption && unitVal > 0) mode = "UNIT";
 
         const qty = cardQty[p.id] || 1;
         const activePrice = mode === "BOX" ? boxVal : unitVal;
@@ -811,8 +847,8 @@
                 <h3 class="font-extrabold text-blue-950 text-base leading-snug mt-0.5">${p.name}</h3>
               </div>
 
-              <!-- Seletor Unitário vs Box (Valores exclusivos de Venda Direta) -->
-              <div class="mt-3 grid ${unitVal > 0 && boxVal > 0 ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+              <!-- Preço Unitário (padrão) e Box somente se o admin habilitou para este produto -->
+              <div class="mt-3 grid ${unitVal > 0 && hasBoxOption ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
                 ${unitVal > 0 ? `
                   <button type="button" onclick="setCardMode('${p.id}', 'UNIT')"
                     class="p-2.5 rounded-xl border text-left transition ${mode === 'UNIT' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400'}">
@@ -820,7 +856,7 @@
                     <span class="block text-sm font-extrabold mt-0.5">${formatBRL(unitVal)}</span>
                   </button>
                 ` : ''}
-                ${boxVal > 0 ? `
+                ${hasBoxOption ? `
                   <button type="button" onclick="setCardMode('${p.id}', 'BOX')"
                     class="p-2.5 rounded-xl border text-left transition ${mode === 'BOX' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400'}">
                     <span class="block text-[10px] uppercase font-bold opacity-80">Box (10 pçs)</span>
@@ -903,13 +939,16 @@
         return;
       }
       await addDoc(collection(db, "laboratories"), {
-        name, description: "", isOpen: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
+        name, description: "", isOpen: true, showInRateio: true, showInDirect: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
       });
       e.target.reset();
     };
 
-    window.toggleLabQuick = async function (labId, currentOpen) {
-      await updateDoc(doc(db, "laboratories", labId), { isOpen: !currentOpen });
+    window.toggleLabPageQuick = async function (labId, field, currentVal) {
+      const next = !currentVal;
+      const payload = { [field]: next };
+      if (field === "showInRateio") payload.isOpen = next;
+      await updateDoc(doc(db, "laboratories", labId), payload);
     };
 
     window.addDirectProduct = async function (e) {
@@ -919,12 +958,13 @@
       const labObj = getLabById(laboratoryId);
       const laboratoryName = labObj ? labObj.name : "Geral";
       const directUnitPrice = Number(document.getElementById("vdProdUnit").value || 0);
-      const directBoxPrice = Number(document.getElementById("vdProdBox").value || 0);
+      const directBoxEnabled = document.getElementById("vdEnableBoxCheckbox")?.checked === true;
+      const directBoxPrice = directBoxEnabled ? Number(document.getElementById("vdProdBox").value || 0) : 0;
       const category = document.getElementById("vdProdCategory").value.trim() || "Geral";
 
       if (!laboratoryId) { alert("Selecione um laboratório!"); return; }
-      if (directUnitPrice <= 0 && directBoxPrice <= 0) {
-        alert("Informe pelo menos o Valor Unitário ou o Valor do Box na Venda Direta!");
+      if (directUnitPrice <= 0 && (!directBoxEnabled || directBoxPrice <= 0)) {
+        alert("Informe o Preço Unitário (ou habilite e informe o Preço do Box) na Venda Direta!");
         return;
       }
 
@@ -934,7 +974,9 @@
         laboratoryName,
         category,
         directUnitPrice: directUnitPrice > 0 ? directUnitPrice : 0,
-        directBoxPrice: directBoxPrice > 0 ? directBoxPrice : 0,
+        directBoxEnabled: directBoxEnabled && directBoxPrice > 0,
+        directBoxPrice: directBoxEnabled && directBoxPrice > 0 ? directBoxPrice : 0,
+        showInRateio: false,
         depositPrice: 0,
         fullPrice: 0,
         boxPrice: 0,
@@ -942,30 +984,41 @@
       });
 
       e.target.reset();
-      alert(`Produto "${name}" cadastrado com valores exclusivos da Venda Direta!`);
+      toggleNewDirectBoxField(false);
+      alert(`Produto "${name}" cadastrado na Venda Direta!`);
     };
 
-    // Edição de valores da Venda Direta SEM pedir senha e SEM alterar os valores do Rateio
-    window.editDirectProductPrice = async function (productId, prodName, currentDirectUnit, currentDirectBox) {
+    window.editDirectProductPrice = async function (productId, prodName, currentDirectUnit, currentBoxEnabled, currentDirectBox) {
       const u = prompt(
-        `Definir VALOR UNITÁRIO exclusivo da VENDA DIRETA para "${prodName}"\n(Digite 0 para desativar compra unitária na Venda Direta):`,
+        `Definir PREÇO UNITÁRIO exclusivo da VENDA DIRETA para "${prodName}"\n(Digite 0 para desativar na Venda Direta):`,
         Number(currentDirectUnit || 0).toFixed(2)
       );
       if (u === null) return;
       const nu = Number(u.replace(",", ".").trim());
       if (isNaN(nu) || nu < 0) { alert("Valor unitário inválido!"); return; }
 
-      const b = prompt(
-        `Definir VALOR DO BOX (10 pçs) exclusivo da VENDA DIRETA para "${prodName}"\n(Digite 0 para desativar compra de Box na Venda Direta):`,
-        Number(currentDirectBox || 0).toFixed(2)
+      const enableBox = confirm(
+        `Deseja HABILITAR a opção de compra por BOX (10 pçs) para "${prodName}" na Venda Direta?\n\n• Clique em OK para exibir também preço de Box.\n• Clique em CANCELAR para mostrar apenas o preço Unitário.`
       );
-      if (b === null) return;
-      const nb = Number(b.replace(",", ".").trim());
-      if (isNaN(nb) || nb < 0) { alert("Valor do Box inválido!"); return; }
+
+      let nb = 0;
+      if (enableBox) {
+        const b = prompt(
+          `Informe o PREÇO DO BOX (10 pçs) na Venda Direta para "${prodName}":`,
+          Number(currentDirectBox || 0).toFixed(2)
+        );
+        if (b === null) return;
+        nb = Number(b.replace(",", ".").trim());
+        if (isNaN(nb) || nb <= 0) {
+          alert("Valor do Box inválido! A opção de Box não foi ativada.");
+          nb = 0;
+        }
+      }
 
       await updateDoc(doc(db, "products", productId), {
         directUnitPrice: nu,
-        directBoxPrice: nb
+        directBoxEnabled: enableBox && nb > 0,
+        directBoxPrice: enableBox && nb > 0 ? nb : 0
       });
     };
 
@@ -978,20 +1031,27 @@
       if (labSelect) {
         const cur = labSelect.value;
         labSelect.innerHTML = `<option value="">-- Selecione o Laboratório --</option>` +
-          sortedLabs.map(l => `<option value="${l.id}">${l.name} (${l.isOpen !== false ? 'Aberto' : 'Fechado'})</option>`).join("");
+          sortedLabs.map(l => `<option value="${l.id}">${l.name} (${isLabVisibleInDirect(l) ? 'Ativo VD' : 'Oculto VD'})</option>`).join("");
         if (sortedLabs.some(l => l.id === cur)) labSelect.value = cur;
       }
 
       if (labsEl) {
         labsEl.innerHTML = sortedLabs.map(l => {
-          const open = l.isOpen !== false;
+          const inDirect = isLabVisibleInDirect(l);
+          const inRateio = isLabVisibleInRateio(l);
           return `
-            <div class="p-3 border border-slate-200 rounded-xl flex items-center justify-between text-xs bg-slate-50">
-              <span class="font-bold text-blue-950">🧪 ${l.name}</span>
-              <button type="button" onclick="toggleLabQuick('${l.id}', ${open})"
-                class="px-3 py-1 rounded-lg font-bold ${open ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-emerald-600 text-white'}">
-                ${open ? 'Fechar na Semana' : 'Abrir na Semana'}
-              </button>
+            <div class="p-3 border border-slate-200 rounded-xl space-y-2 text-xs bg-slate-50">
+              <div class="font-bold text-blue-950 text-sm">🧪 ${l.name}</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="toggleLabPageQuick('${l.id}', 'showInDirect', ${inDirect})"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg font-bold text-[11px] ${inDirect ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">
+                  ${inDirect ? '✓ Venda Direta' : '✕ Venda Direta'}
+                </button>
+                <button type="button" onclick="toggleLabPageQuick('${l.id}', 'showInRateio', ${inRateio})"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg font-bold text-[11px] ${inRateio ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'}">
+                  ${inRateio ? '✓ Rateio (Box)' : '✕ Rateio (Box)'}
+                </button>
+              </div>
             </div>
           `;
         }).join("");
@@ -1010,8 +1070,9 @@
 
         prodsEl.innerHTML = sortedProds.map(p => {
           const dUnit = getDirectUnitPrice(p);
+          const boxEnabled = isDirectBoxEnabled(p);
           const dBox = getDirectBoxPrice(p);
-          const activeInVd = dUnit > 0 || dBox > 0;
+          const activeInVd = dUnit > 0 || boxEnabled;
           const labName = getProductLabName(p);
 
           return `
@@ -1019,7 +1080,9 @@
               <td class="p-3 font-bold text-blue-950">${p.name}</td>
               <td class="p-3 text-slate-600 font-semibold">🧪 ${labName}</td>
               <td class="p-3 font-bold ${dUnit > 0 ? 'text-blue-700' : 'text-slate-400'}">${dUnit > 0 ? formatBRL(dUnit) : 'Não definido'}</td>
-              <td class="p-3 font-bold ${dBox > 0 ? 'text-blue-950' : 'text-slate-400'}">${dBox > 0 ? formatBRL(dBox) : 'Não definido'}</td>
+              <td class="p-3 font-bold ${boxEnabled ? 'text-emerald-700' : 'text-slate-400'}">
+                ${boxEnabled ? `Habilitado: ${formatBRL(dBox)}` : 'Somente Unitário (Sem Box)'}
+              </td>
               <td class="p-3">
                 ${activeInVd
                   ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ativo na Venda Direta</span>`
@@ -1027,9 +1090,9 @@
                 }
               </td>
               <td class="p-3 text-right whitespace-nowrap">
-                <button type="button" onclick="editDirectProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${dUnit}, ${dBox})"
+                <button type="button" onclick="editDirectProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${dUnit}, ${boxEnabled}, ${dBox})"
                   class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px]">
-                  Definir / Editar Valores VD
+                  Configurar Preço / Box
                 </button>
               </td>
             </tr>
