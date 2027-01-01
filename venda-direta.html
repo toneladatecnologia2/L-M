@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>L&M Peptídeos — Venda Direta (Pronta Entrega)</title>
-  <link rel="icon" type="image/jpeg" href="logo-lm-peptideos.jpg" />
+  <link rel="icon" type="image/jpeg" href="L&M-logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -13,6 +13,163 @@
     .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
   </style>
+
+  <style id="lm-black-gold-theme">
+    :root {
+      --lm-black: #070709;
+      --lm-surface: #111115;
+      --lm-surface-2: #18181f;
+      --lm-border: rgba(212, 175, 55, 0.28);
+      --lm-border-strong: rgba(245, 208, 97, 0.65);
+      --lm-gold: #d4af37;
+      --lm-gold-light: #f6d365;
+      --lm-gold-dark: #a67c1e;
+      --lm-text: #f8fafc;
+      --lm-muted: #a1a1aa;
+    }
+
+    body {
+      background-color: var(--lm-black) !important;
+      color: var(--lm-text) !important;
+    }
+
+    /* Scrollbar dourada */
+    .custom-scrollbar::-webkit-scrollbar-track { background: #111115 !important; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #b48a1e !important; border-radius: 3px; }
+
+    /* Fundos escuros substituindo fundos claros */
+    .bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/70 {
+      background-color: #0b0b0e !important;
+    }
+    .bg-white, .bg-white\/95 {
+      background-color: var(--lm-surface) !important;
+      color: var(--lm-text) !important;
+    }
+    .bg-slate-100, .bg-slate-200 {
+      background-color: var(--lm-surface-2) !important;
+      color: #e4e4e7 !important;
+    }
+    .bg-blue-50, .bg-blue-50\/50, .bg-blue-50\/60, .bg-blue-50\/70, .bg-blue-50\/80, .bg-sky-50, .bg-sky-100 {
+      background-color: rgba(212, 175, 55, 0.08) !important;
+    }
+    .bg-blue-100 {
+      background-color: rgba(212, 175, 55, 0.16) !important;
+    }
+
+    /* Gradientes Hero / Welcome Gate em Preto e Ouro */
+    #welcomeGateScreen {
+      background: radial-gradient(circle at top, #1c170a 0%, #070709 65%) !important;
+    }
+    .from-blue-700.via-blue-600.to-sky-600,
+    .from-blue-600.to-blue-700 {
+      background: linear-gradient(135deg, #161208 0%, #271e0a 50%, #0e0e12 100%) !important;
+      border-bottom: 1px solid var(--lm-border-strong) !important;
+    }
+    .from-blue-50\/80.to-slate-50 {
+      background: linear-gradient(180deg, #120f08 0%, #070709 100%) !important;
+    }
+
+    /* Cabeçalhos, barras e botões primários em Ouro Metálico */
+    .bg-blue-950 {
+      background-color: #14120d !important;
+      border-color: var(--lm-border-strong) !important;
+      color: var(--lm-gold-light) !important;
+    }
+    .bg-blue-600 {
+      background: linear-gradient(135deg, #e6c15a 0%, #c59b27 100%) !important;
+      color: #09090b !important;
+      border-color: #f6d365 !important;
+    }
+    .bg-blue-600:hover, .hover\:bg-blue-700:hover, .hover\:bg-blue-500:hover {
+      background: linear-gradient(135deg, #f6d365 0%, #d4af37 100%) !important;
+      color: #09090b !important;
+    }
+    .hover\:bg-blue-900:hover {
+      background-color: #221d12 !important;
+    }
+    .hover\:bg-blue-50:hover, .hover\:bg-sky-100:hover, .hover\:bg-slate-200:hover {
+      background-color: rgba(212, 175, 55, 0.18) !important;
+    }
+
+    /* Textos em Dourado e Branco */
+    .text-blue-950, .text-blue-900, .text-slate-900, .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    .text-blue-800, .text-blue-700, .text-blue-600, .text-sky-300 {
+      color: var(--lm-gold-light) !important;
+    }
+    .text-blue-50, .text-blue-100, .text-blue-200 {
+      color: #e5d5a8 !important;
+    }
+    .text-slate-700, .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    .text-slate-500, .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    /* Garantir contraste preto sobre botões dourados */
+    .bg-blue-600, .bg-blue-600 span, .bg-blue-600 strong,
+    #loggedClientBar .bg-blue-600 {
+      color: #09090b !important;
+    }
+    #loggedClientBar {
+      background: linear-gradient(90deg, #171309 0%, #241c0b 50%, #171309 100%) !important;
+      border-bottom: 1px solid var(--lm-border-strong) !important;
+      color: #f8fafc !important;
+    }
+    #loggedClientBar .text-white {
+      color: var(--lm-gold-light) !important;
+    }
+
+    /* Bordas douradas sutis */
+    .border-blue-100, .border-blue-200, .border-slate-100, .border-slate-200, .border-slate-300, .border-sky-200 {
+      border-color: var(--lm-border) !important;
+    }
+    .border-blue-300, .border-blue-600, .focus\:border-blue-600:focus {
+      border-color: var(--lm-gold) !important;
+    }
+    .ring-blue-500\/30 {
+      --tw-ring-color: rgba(212, 175, 55, 0.45) !important;
+    }
+
+    /* Inputs e selects em tema escuro */
+    input, select, textarea {
+      background-color: #0e0e13 !important;
+      color: #f8fafc !important;
+      border-color: rgba(212, 175, 55, 0.35) !important;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #71717a !important;
+    }
+
+    /* Alertas Amber / Emerald adaptados ao fundo escuro */
+    .bg-amber-50, .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+      border-color: rgba(245, 158, 11, 0.4) !important;
+    }
+    .text-amber-950, .text-amber-900, .text-amber-800 {
+      color: #fcd34d !important;
+    }
+    .bg-emerald-50, .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    .text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+    .bg-red-50, .bg-red-100 {
+      background-color: rgba(239, 68, 68, 0.14) !important;
+      border-color: rgba(239, 68, 68, 0.35) !important;
+    }
+    .text-red-700, .text-red-600 {
+      color: #fca5a5 !important;
+    }
+    .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(212, 175, 55, 0.18) !important;
+    }
+  </style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
@@ -20,7 +177,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blue-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <img src="logo-lm-peptideos.jpg" onerror="this.style.display='none'" alt="L&M Peptídeos" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover bg-white border border-blue-200 shadow-sm shrink-0" />
+        <img src="L&M-logo.jpg" onerror="this.style.display='none'" alt="L&M Peptídeos" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover bg-white border border-blue-200 shadow-sm shrink-0" />
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-extrabold text-sm sm:text-lg leading-tight text-blue-950">L&M Peptídeos</h1>
@@ -33,7 +190,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="index.html" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition">
+        <a href="index_lm.html" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition">
           &larr; <span class="hidden sm:inline">Voltar para o</span> Rateio
         </a>
 
@@ -86,7 +243,7 @@
       <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 sm:p-5 space-y-2 text-xs shrink-0">
         <p class="font-bold text-white text-sm">Prefere comprar no Rateio Coletivo?</p>
         <p class="text-blue-100 max-w-xs">Reserve com sinal reduzido e participe do fechamento semanal de boxes.</p>
-        <a href="index.html" class="inline-block mt-1 px-4 py-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold transition shadow-sm">
+        <a href="index_lm.html" class="inline-block mt-1 px-4 py-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold transition shadow-sm">
           &larr; Acessar Página de Rateio
         </a>
       </div>
@@ -131,7 +288,7 @@
   <!-- RODAPÉ -->
   <footer class="bg-white border-t border-blue-100 text-slate-600 py-5 px-4 text-center text-xs mt-auto">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>© <strong>L&M Peptídeos</strong> — Venda Direta • <a href="index.html" class="text-blue-600 font-bold underline">Ir para Página de Rateio</a></span>
+      <span>© <strong>L&M Peptídeos</strong> — Venda Direta • <a href="index_lm.html" class="text-blue-600 font-bold underline">Ir para Página de Rateio</a></span>
       <span>
         Desenvolvido pela <strong class="text-blue-600 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
       </span>
@@ -196,7 +353,7 @@
           <div class="text-blue-950">
             <strong>Tabela Exclusiva de Venda Direta:</strong> Cadastre ou altere os preços abaixo livremente (sem pedir senha). Os valores do <strong>Rateio</strong> não sofrem nenhuma alteração.
           </div>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0">Ir p/ Painel Rateio &rarr;</a>
+          <a href="index_lm.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold shrink-0">Ir p/ Painel Rateio &rarr;</a>
         </div>
 
         <!-- Cadastrar Novo Produto Compartilhado direto na Venda Direta -->
