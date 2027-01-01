@@ -34,11 +34,9 @@
       color: var(--lm-text) !important;
     }
 
-    /* Scrollbar dourada */
     .custom-scrollbar::-webkit-scrollbar-track { background: #111115 !important; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #b48a1e !important; border-radius: 3px; }
 
-    /* Fundos escuros substituindo fundos claros */
     .bg-slate-50, .bg-slate-50\/40, .bg-slate-50\/50, .bg-slate-50\/70 {
       background-color: #0b0b0e !important;
     }
@@ -57,7 +55,6 @@
       background-color: rgba(212, 175, 55, 0.16) !important;
     }
 
-    /* Gradientes Hero / Welcome Gate em Preto e Ouro */
     #welcomeGateScreen {
       background: radial-gradient(circle at top, #1c170a 0%, #070709 65%) !important;
     }
@@ -70,7 +67,6 @@
       background: linear-gradient(180deg, #120f08 0%, #070709 100%) !important;
     }
 
-    /* Cabeçalhos, barras e botões primários em Ouro Metálico */
     .bg-blue-950 {
       background-color: #14120d !important;
       border-color: var(--lm-border-strong) !important;
@@ -92,7 +88,6 @@
       background-color: rgba(212, 175, 55, 0.18) !important;
     }
 
-    /* Textos em Dourado e Branco */
     .text-blue-950, .text-blue-900, .text-slate-900, .text-slate-800 {
       color: #f8fafc !important;
     }
@@ -108,7 +103,6 @@
     .text-slate-500, .text-slate-400 {
       color: #94a3b8 !important;
     }
-    /* Garantir contraste preto sobre botões dourados */
     .bg-blue-600, .bg-blue-600 span, .bg-blue-600 strong,
     #loggedClientBar .bg-blue-600 {
       color: #09090b !important;
@@ -122,7 +116,6 @@
       color: var(--lm-gold-light) !important;
     }
 
-    /* Bordas douradas sutis */
     .border-blue-100, .border-blue-200, .border-slate-100, .border-slate-200, .border-slate-300, .border-sky-200 {
       border-color: var(--lm-border) !important;
     }
@@ -133,7 +126,6 @@
       --tw-ring-color: rgba(212, 175, 55, 0.45) !important;
     }
 
-    /* Inputs e selects em tema escuro */
     input, select, textarea {
       background-color: #0e0e13 !important;
       color: #f8fafc !important;
@@ -143,7 +135,6 @@
       color: #71717a !important;
     }
 
-    /* Alertas Amber / Emerald adaptados ao fundo escuro */
     .bg-amber-50, .bg-amber-100 {
       background-color: rgba(245, 158, 11, 0.14) !important;
       border-color: rgba(245, 158, 11, 0.4) !important;
@@ -200,7 +191,7 @@
           <div class="space-y-2 pt-2 text-xs text-white">
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
-              <span>Catálogo separado por Laboratórios abertos da semana</span>
+              <span>Catálogo separado por Laboratórios abertos no Rateio</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-bold">✓</span>
@@ -435,7 +426,7 @@
             <span id="heroCycleTag" class="px-2 h-7 rounded-lg bg-blue-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">#01</span>
             <div>
               <h3 class="font-bold text-sm text-blue-950">Ciclo Semanal (Seg 00:00 a Sáb 15:00)</h3>
-              <p class="text-xs text-slate-600 mt-0.5">Sem pedido mínimo (reserve a partir de <strong>1 peça</strong>). Escolha o <strong>Laboratório</strong> aberto na semana abaixo para filtrar os produtos.</p>
+              <p class="text-xs text-slate-600 mt-0.5">Sem pedido mínimo (reserve a partir de <strong>1 peça</strong>). Escolha o <strong>Laboratório</strong> habilitado para o Rateio abaixo.</p>
             </div>
           </div>
           <div class="bg-white border border-blue-100 rounded-xl p-4 flex items-start gap-3 shadow-sm">
@@ -454,14 +445,14 @@
           </div>
         </div>
 
-        <!-- SELETOR DE LABORATÓRIOS ABERTOS NA SEMANA -->
+        <!-- SELETOR DE LABORATÓRIOS ABERTOS NO RATEIO -->
         <div class="mt-6 bg-white border border-blue-200 rounded-2xl p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
-                🧪 Seleção por Laboratório
+                🧪 Seleção por Laboratório (Rateio / Box)
               </span>
-              <h2 class="text-base font-extrabold text-blue-950 mt-1">Escolha o Laboratório Disponível na Semana</h2>
+              <h2 class="text-base font-extrabold text-blue-950 mt-1">Escolha o Laboratório Disponível no Rateio</h2>
             </div>
             <span class="text-xs text-slate-500">Clique no nome do laboratório para exibir somente os produtos dele</span>
           </div>
@@ -500,7 +491,7 @@
 
       <div id="emptyState" class="hidden text-center py-16 bg-white border border-blue-100 rounded-2xl shadow-sm">
         <p class="text-blue-950 font-bold text-base">Nenhum produto disponível neste filtro</p>
-        <p id="emptyStateSubtext" class="text-slate-500 text-sm mt-1">Selecione outro laboratório aberto acima ou aguarde a abertura semanal pelo administrador.</p>
+        <p id="emptyStateSubtext" class="text-slate-500 text-sm mt-1">Selecione outro laboratório habilitado para o Rateio acima ou aguarde a abertura semanal pelo administrador.</p>
       </div>
 
       <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
@@ -644,7 +635,7 @@
       <div id="adminDashboardView" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
         <div class="flex flex-wrap items-center border-b border-slate-200 px-4 sm:px-6 py-2 gap-1.5 sm:gap-2 bg-slate-50 shrink-0">
           <button type="button" onclick="switchAdminTab('labs')" id="tab-labs" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-blue-600 bg-blue-600 text-white transition">
-            🧪 Laboratórios (Abrir/Fechar)
+            🧪 Laboratórios (Rateio / Venda Direta)
           </button>
           <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-blue-50 transition">
             Cadastrar Produto (1 a 1)
@@ -676,29 +667,43 @@
         </div>
 
         <div class="flex-1 min-h-0 overflow-y-auto p-6 custom-scrollbar space-y-6 bg-slate-50/40">
-          <!-- ABA LABORATÓRIOS -->
+          <!-- ABA LABORATÓRIOS (CONTROLE INDEPENDENTE POR PÁGINA: RATEIO vs VENDA DIRETA) -->
           <div id="view-labs" class="space-y-5">
             <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2 text-xs">
-              <h3 class="font-bold text-blue-950 text-sm">🧪 Gerenciamento de Laboratórios da Semana — L&M Peptídeos</h3>
+              <h3 class="font-bold text-blue-950 text-sm">🧪 Visibilidade de Laboratórios por Página (Rateio / Box vs. Venda Direta)</h3>
               <p class="text-slate-600">
-                Cadastre os laboratórios abaixo e controle quais estarão <strong>ABERTOS</strong> ou <strong>FECHADOS</strong> na semana. Quando um laboratório está fechado, seus produtos ficam ocultos para os clientes no catálogo semanal.
+                Controle separadamente quais laboratórios aparecerão na página de <strong>Rateio (Box)</strong> e quais aparecerão na página de <strong>Venda Direta</strong>. Assim, você pode liberar um laboratório somente no Rateio, somente na Venda Direta, em ambas ou ocultar de ambas.
               </p>
             </div>
 
-            <form onsubmit="addLaboratory(event)" class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-end shadow-sm">
-              <div class="flex-1 w-full">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Laboratório *</label>
-                <input id="newLabName" type="text" required placeholder="Ex: Landerlan, King Pharma, Dragon Pharma..."
-                  class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+            <form onsubmit="addLaboratory(event)" class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+              <div class="flex flex-col sm:flex-row gap-3 items-end">
+                <div class="flex-1 w-full">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Laboratório *</label>
+                  <input id="newLabName" type="text" required placeholder="Ex: Landerlan, King Pharma, Dragon Pharma..."
+                    class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
+                <div class="flex-1 w-full">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição / Observação (Opcional)</label>
+                  <input id="newLabDesc" type="text" placeholder="Ex: Linha importada lacrada"
+                    class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+                </div>
               </div>
-              <div class="flex-1 w-full">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição / Observação (Opcional)</label>
-                <input id="newLabDesc" type="text" placeholder="Ex: Linha importada lacrada - envio semanal"
-                  class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-4 text-xs">
+                  <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-blue-950">
+                    <input id="newLabShowRateio" type="checkbox" checked class="w-4 h-4 rounded" />
+                    <span>Exibir no Rateio (Box)</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-emerald-700">
+                    <input id="newLabShowDirect" type="checkbox" checked class="w-4 h-4 rounded" />
+                    <span>Exibir na Venda Direta</span>
+                  </label>
+                </div>
+                <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0">
+                  + Cadastrar Laboratório
+                </button>
               </div>
-              <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0">
-                + Cadastrar Laboratório
-              </button>
             </form>
 
             <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl shadow-sm">
@@ -707,8 +712,9 @@
                   <tr>
                     <th class="p-3">Laboratório</th>
                     <th class="p-3">Descrição</th>
-                    <th class="p-3">Produtos Vinculados</th>
-                    <th class="p-3">Status na Semana</th>
+                    <th class="p-3">Produtos</th>
+                    <th class="p-3 text-center">Página Rateio (Box)</th>
+                    <th class="p-3 text-center">Página Venda Direta</th>
                     <th class="p-3 text-right">Ações</th>
                   </tr>
                 </thead>
@@ -721,11 +727,11 @@
           <div id="view-products" class="hidden space-y-6">
             <div class="bg-blue-50 border border-blue-200 text-slate-700 rounded-xl p-4 space-y-2 text-xs">
               <div class="flex items-center gap-2 text-blue-800 font-bold">
-                <span>📘 Cadastro de Produtos com Valores Independentes (Box e Unitário) — L&M Peptídeos</span>
+                <span>📘 Cadastro de Produtos no Rateio (Box) — L&M Peptídeos</span>
               </div>
               <ul class="list-disc list-inside space-y-1 text-slate-600 leading-relaxed">
-                <li><strong>Laboratório:</strong> Selecione a qual laboratório o produto pertence (para o cliente filtrar ao clicar no laboratório).</li>
-                <li><strong>Valor Unitário (por Peça) e Valor do Box (10 pçs) Independentes:</strong> Você define livremente o valor de cada peça e o valor do Box fechado sem cálculo forçado entre eles, podendo editar ambos individualmente a qualquer momento.</li>
+                <li><strong>Laboratório:</strong> Selecione a qual laboratório o produto pertence.</li>
+                <li><strong>Disponível no Rateio (Box):</strong> Se você deixar o Valor Unitário e o Valor do Box em <code>0</code> (ou desmarcar a exibição no Rateio), o produto ficará oculto da página de Rateio e aparecerá somente na Venda Direta (caso tenha preço cadastrado lá).</li>
                 <li><strong>Regra Especial Água Bacteriostática:</strong> Produtos com nome <em>Água Bacteriostática</em> não precisam fechar 10 peças no Box e ficam liberados imediatamente para quitação.</li>
               </ul>
             </div>
@@ -745,18 +751,18 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-blue-700 mb-1">Valor Unitário / Peça (R$) *</label>
-                  <input id="prodFull" type="number" step="0.01" required placeholder="Ex: 350.00"
+                  <label class="block text-[11px] font-semibold text-blue-700 mb-1">Valor Unitário Rateio (R$) *</label>
+                  <input id="prodFull" type="number" step="0.01" min="0" required placeholder="Ex: 350.00"
                     class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-blue-700 mb-1">Valor do Box (10 pçs) (R$) *</label>
-                  <input id="prodBoxPrice" type="number" step="0.01" required placeholder="Ex: 3200.00"
+                  <label class="block text-[11px] font-semibold text-blue-700 mb-1">Valor Box 10 pçs (R$) *</label>
+                  <input id="prodBoxPrice" type="number" step="0.01" min="0" required placeholder="Ex: 3200.00"
                     class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Valor do Sinal (R$) *</label>
-                  <input id="prodDeposit" type="number" step="0.01" value="20" required placeholder="20.00"
+                  <input id="prodDeposit" type="number" step="0.01" min="0" value="20" required placeholder="20.00"
                     class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
               </div>
@@ -767,7 +773,7 @@
                     class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none" />
                 </div>
                 <button type="submit" class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0">
-                  Salvar Produto
+                  Salvar Produto no Rateio
                 </button>
               </div>
             </form>
@@ -778,11 +784,10 @@
                   <tr>
                     <th class="p-3">Produto (A–Z)</th>
                     <th class="p-3">Laboratório</th>
-                    <th class="p-3">Categoria</th>
                     <th class="p-3">Sinal</th>
-                    <th class="p-3">Valor Unitário</th>
-                    <th class="p-3">Valor Box (10 pçs)</th>
-                    <th class="p-3">Boxes / Reservas</th>
+                    <th class="p-3">Unitário Rateio</th>
+                    <th class="p-3">Box (10 pçs)</th>
+                    <th class="p-3">Visibilidade Rateio</th>
                     <th class="p-3 text-right">Ações</th>
                   </tr>
                 </thead>
@@ -800,7 +805,7 @@
               <p class="text-slate-600">Coloque <strong>1 produto por linha</strong> separando os 6 campos por <strong>ponto e vírgula (<code>;</code>)</strong>:</p>
               <ul class="list-disc list-inside space-y-1 text-slate-600 leading-relaxed">
                 <li>Ordem: <code>Nome do Produto; Laboratório; Valor do Sinal; Valor do Box (10 pçs); Valor Unitário; Categoria</code></li>
-                <li>Se o laboratório digitado ainda não existir, ele será criado automaticamente como <strong>Aberto</strong>.</li>
+                <li>Se o laboratório digitado ainda não existir, ele será criado automaticamente como visível no Rateio e na Venda Direta.</li>
               </ul>
             </div>
 
@@ -1122,7 +1127,7 @@
     function isNoBoxLimitProduct(productName) {
       const normalized = (productName || "")
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
       return normalized.includes("agua bacteriostatica");
     }
@@ -1224,7 +1229,6 @@
       });
     };
 
-    // --- GERADOR PIX EMV BACEN (VALOR TRAVADO) ---
     function crc16CCITT(str) {
       let crc = 0xFFFF;
       for (let i = 0; i < str.length; i++) {
@@ -1245,7 +1249,7 @@
     function normalizeAscii(str, maxLen) {
       return (str || "")
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-zA-Z0-9 ]/g, "")
         .trim()
         .toUpperCase()
@@ -1428,16 +1432,30 @@
       return true;
     }
 
-    // --- LABORATÓRIOS ---
+    // --- LABORATÓRIOS (CONTROLE INDEPENDENTE: showInRateio vs showInDirect) ---
     function getLabById(labId) {
       return laboratories.find(l => l.id === labId) || null;
     }
 
-    function isProductLabOpen(product) {
+    function isLabVisibleInRateio(lab) {
+      if (!lab) return true;
+      if (lab.showInRateio !== undefined) return lab.showInRateio === true;
+      return lab.isOpen !== false;
+    }
+
+    function isLabVisibleInDirect(lab) {
+      if (!lab) return true;
+      if (lab.showInDirect !== undefined) return lab.showInDirect === true;
+      return lab.isOpen !== false;
+    }
+
+    function isProductVisibleInRateio(product) {
+      if (product.showInRateio === false) return false;
+      if (Number(product.fullPrice || 0) <= 0) return false;
       if (!product.laboratoryId) return true;
       const lab = getLabById(product.laboratoryId);
       if (!lab) return true;
-      return lab.isOpen !== false;
+      return isLabVisibleInRateio(lab);
     }
 
     function getProductLabName(product) {
@@ -1459,14 +1477,14 @@
       if (!bar) return;
 
       const openLabs = laboratories
-        .filter(l => l.isOpen !== false)
+        .filter(l => isLabVisibleInRateio(l))
         .sort((a, b) => (a.name || "").localeCompare((b.name || ""), "pt-BR", { sensitivity: "base" }));
 
       if (selectedLabId !== "ALL_OPEN" && !openLabs.some(l => l.id === selectedLabId)) {
         selectedLabId = "ALL_OPEN";
       }
 
-      const openProductsTotal = products.filter(p => isProductLabOpen(p)).length;
+      const openProductsTotal = products.filter(p => isProductVisibleInRateio(p)).length;
 
       let html = `
         <button type="button" onclick="selectLaboratoryFilter('ALL_OPEN')"
@@ -1481,7 +1499,10 @@
       `;
 
       openLabs.forEach(lab => {
-        const count = products.filter(p => p.laboratoryId === lab.id || (!p.laboratoryId && (p.laboratoryName || "").toLowerCase() === (lab.name || "").toLowerCase())).length;
+        const count = products.filter(p =>
+          isProductVisibleInRateio(p) &&
+          (p.laboratoryId === lab.id || (!p.laboratoryId && (p.laboratoryName || "").toLowerCase() === (lab.name || "").toLowerCase()))
+        ).length;
         const active = selectedLabId === lab.id;
         html += `
           <button type="button" onclick="selectLaboratoryFilter('${lab.id}')"
@@ -1497,7 +1518,7 @@
       });
 
       if (openLabs.length === 0 && laboratories.length > 0) {
-        html += `<span class="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl font-semibold">Nenhum laboratório aberto nesta semana no momento.</span>`;
+        html += `<span class="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl font-semibold">Nenhum laboratório habilitado para o Rateio no momento.</span>`;
       }
 
       bar.innerHTML = html;
@@ -1507,6 +1528,8 @@
       e.preventDefault();
       const name = document.getElementById("newLabName").value.trim();
       const description = document.getElementById("newLabDesc").value.trim();
+      const showInRateio = document.getElementById("newLabShowRateio")?.checked ?? true;
+      const showInDirect = document.getElementById("newLabShowDirect")?.checked ?? true;
       if (!name) return;
 
       if (laboratories.some(l => (l.name || "").toLowerCase() === name.toLowerCase())) {
@@ -1515,20 +1538,36 @@
       }
 
       await addDoc(collection(db, COL.laboratories), {
-        name, description, isOpen: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
+        name,
+        description,
+        isOpen: showInRateio,
+        showInRateio,
+        showInDirect,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
       });
-      await logAdminAudit("Cadastrou Laboratório", `Laboratório: ${name} (Aberto)`);
+      await logAdminAudit("Cadastrou Laboratório", `Laboratório: ${name} | Rateio: ${showInRateio ? 'Sim' : 'Não'} | Venda Direta: ${showInDirect ? 'Sim' : 'Não'}`);
       e.target.reset();
-      alert(`Laboratório "${name}" cadastrado e aberto na semana!`);
+      if (document.getElementById("newLabShowRateio")) document.getElementById("newLabShowRateio").checked = true;
+      if (document.getElementById("newLabShowDirect")) document.getElementById("newLabShowDirect").checked = true;
+      alert(`Laboratório "${name}" cadastrado!`);
     };
 
-    window.toggleLaboratoryStatus = async function (labId, labName, currentOpen) {
-      const nextState = !currentOpen;
-      await updateDoc(doc(db, COL.laboratories, labId), {
-        isOpen: nextState,
+    window.toggleLaboratoryPageVisibility = async function (labId, labName, pageField, currentVal) {
+      const nextState = !currentVal;
+      const updatePayload = {
+        [pageField]: nextState,
         updatedAtMs: Date.now()
-      });
-      await logAdminAudit(nextState ? "Abriu Laboratório na Semana" : "Fechou Laboratório na Semana", `Laboratório: ${labName}`);
+      };
+      if (pageField === "showInRateio") {
+        updatePayload.isOpen = nextState;
+      }
+      await updateDoc(doc(db, COL.laboratories, labId), updatePayload);
+      const pageLabel = pageField === "showInRateio" ? "Rateio (Box)" : "Venda Direta";
+      await logAdminAudit(
+        nextState ? `Exibiu Laboratório no ${pageLabel}` : `Ocultou Laboratório no ${pageLabel}`,
+        `Laboratório: ${labName}`
+      );
     };
 
     window.deleteLaboratory = async function (labId, labName) {
@@ -1545,39 +1584,46 @@
       if (select) {
         const currentVal = select.value;
         select.innerHTML = `<option value="">-- Selecione o Laboratório --</option>` +
-          sortedLabs.map(l => `<option value="${l.id}">${l.name} (${l.isOpen !== false ? 'Aberto' : 'Fechado'})</option>`).join("");
+          sortedLabs.map(l => `<option value="${l.id}">${l.name} (${isLabVisibleInRateio(l) ? 'Ativo Rateio' : 'Oculto Rateio'})</option>`).join("");
         if (sortedLabs.some(l => l.id === currentVal)) select.value = currentVal;
       }
 
       if (!tbody) return;
       if (sortedLabs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">Nenhum laboratório cadastrado. Cadastre acima para organizar os produtos.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">Nenhum laboratório cadastrado. Cadastre acima para organizar os produtos.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = sortedLabs.map(lab => {
-        const isOpen = lab.isOpen !== false;
+        const inRateio = isLabVisibleInRateio(lab);
+        const inDirect = isLabVisibleInDirect(lab);
         const prodCount = products.filter(p => p.laboratoryId === lab.id).length;
         return `
           <tr>
             <td class="p-3 font-bold text-blue-950">🧪 ${lab.name}</td>
             <td class="p-3 text-slate-600">${lab.description || '-'}</td>
             <td class="p-3 text-slate-700 font-semibold">${prodCount} produto(s)</td>
-            <td class="p-3">
-              ${isOpen
-                ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">🟢 ABERTO NA SEMANA</span>`
-                : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-200">🔴 FECHADO</span>`
-              }
-            </td>
-            <td class="p-3 text-right space-x-2 whitespace-nowrap">
-              <button type="button" onclick="toggleLaboratoryStatus('${lab.id}', '${lab.name.replace(/'/g, "")}', ${isOpen})"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                  isOpen
-                    ? "bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"
-                    : "bg-emerald-600 hover:bg-emerald-700 text-white"
+            <td class="p-3 text-center">
+              <button type="button" onclick="toggleLaboratoryPageVisibility('${lab.id}', '${lab.name.replace(/'/g, "")}', 'showInRateio', ${inRateio})"
+                class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                  inRateio
+                    ? "bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300"
+                    : "bg-red-100 hover:bg-red-200 text-red-700 border border-red-300"
                 }">
-                ${isOpen ? "Fechar Laboratório" : "Abrir Laboratório"}
+                ${inRateio ? "🟢 Visível no Rateio" : "🔴 Oculto no Rateio"}
               </button>
+            </td>
+            <td class="p-3 text-center">
+              <button type="button" onclick="toggleLaboratoryPageVisibility('${lab.id}', '${lab.name.replace(/'/g, "")}', 'showInDirect', ${inDirect})"
+                class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                  inDirect
+                    ? "bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300"
+                    : "bg-red-100 hover:bg-red-200 text-red-700 border border-red-300"
+                }">
+                ${inDirect ? "🟢 Visível na Venda Direta" : "🔴 Oculto na Venda Direta"}
+              </button>
+            </td>
+            <td class="p-3 text-right whitespace-nowrap">
               <button type="button" onclick="deleteLaboratory('${lab.id}', '${lab.name.replace(/'/g, "")}')"
                 class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold">
                 Excluir
@@ -1769,8 +1815,6 @@
           <span class="text-slate-600">${paused ? 'Reabre Segunda 00:00' : 'Compras abertas até Sábado 15:00'}</span>
         </div>
 
-
-
         <div class="space-y-2.5">
           ${summary.items.map(({ product: p, qty, subtotalDeposit }) => {
             const info = getBoxesInfo(p.id);
@@ -1936,9 +1980,18 @@
         saveCartState();
         closeCartModal();
 
-        let msg = `✅ Reserva de sinais confirmada na ${BRAND_NAME} (${currentCycle.shortTitle}), ${currentUser.name}!\n\n`;
-        msg += `• Total de peças reservadas: ${summary.totalPieces} peça(s)\n• Total de sinais pagos: ${formatBRL(summary.totalDeposit)}\n\n`;
-        if (completedAlerts.length > 0) msg += `🎉 ITENS HABILITADOS PARA QUITAÇÃO:\n${completedAlerts.join("\n")}\n\n`;
+        let msg = `✅ Reserva de sinais confirmada na ${BRAND_NAME} (${currentCycle.shortTitle}), ${currentUser.name}!
+
+`;
+        msg += `• Total de peças reservadas: ${summary.totalPieces} peça(s)
+• Total de sinais pagos: ${formatBRL(summary.totalDeposit)}
+
+`;
+        if (completedAlerts.length > 0) msg += `🎉 ITENS HABILITADOS PARA QUITAÇÃO:
+${completedAlerts.join("
+")}
+
+`;
         alert(msg);
       } catch (err) {
         alert("Erro ao registrar pedido do carrinho: " + err.message);
@@ -2005,6 +2058,7 @@
         return;
       }
 
+      loginView.classList.remove("hidden");
       loginView.classList.add("hidden");
       dashView.classList.remove("hidden");
       banner.classList.remove("hidden");
@@ -2169,21 +2223,33 @@
         });
       });
 
-      let body = `RELATÓRIO DE FECHAMENTO — ${BRAND_NAME.toUpperCase()} (${cycleObj.shortTitle.toUpperCase()})\n`;
-      body += `Período: ${cycleObj.label}\nTotal de Boxes Fechados neste ciclo: ${completedBoxesReport.length}\n====================================================\n\n`;
+      let body = `RELATÓRIO DE FECHAMENTO — ${BRAND_NAME.toUpperCase()} (${cycleObj.shortTitle.toUpperCase()})
+`;
+      body += `Período: ${cycleObj.label}
+Total de Boxes Fechados neste ciclo: ${completedBoxesReport.length}
+====================================================
+
+`;
 
       if (completedBoxesReport.length === 0) {
-        body += `Nenhum Box completou neste ciclo.\n`;
+        body += `Nenhum Box completou neste ciclo.
+`;
       } else {
         completedBoxesReport.forEach(({ product: p, box }) => {
           const remaining = Math.max(0, Number(p.fullPrice) - Number(p.depositPrice));
           const titleBox = box.isNoBoxLimit ? `LIBERAÇÃO IMEDIATA (${box.members.length} pçs)` : `BOX #${box.boxNumber} (10/10 COMPLETO)`;
-          body += `PRODUTO: ${p.name} [${getProductLabName(p)}] — ${titleBox} - Fechado em ${formatDateOnly(box.closedAtMs)}\n`;
-          body += `Sinal: ${formatBRL(p.depositPrice)} | Unitário: ${formatBRL(p.fullPrice)} | Restante: ${formatBRL(remaining)}\n`;
+          body += `PRODUTO: ${p.name} [${getProductLabName(p)}] — ${titleBox} - Fechado em ${formatDateOnly(box.closedAtMs)}
+`;
+          body += `Sinal: ${formatBRL(p.depositPrice)} | Unitário: ${formatBRL(p.fullPrice)} | Restante: ${formatBRL(remaining)}
+`;
           box.members.forEach((m, idx) => {
-            body += `  #${idx + 1} - ${m.clientName} | Tel: ${m.clientWhatsapp} | E-mail: ${m.clientEmail || '-'}\n`;
+            body += `  #${idx + 1} - ${m.clientName} | Tel: ${m.clientWhatsapp} | E-mail: ${m.clientEmail || '-'}
+`;
           });
-          body += `\n----------------------------------------------------\n\n`;
+          body += `
+----------------------------------------------------
+
+`;
         });
       }
       return { count: completedBoxesReport.length, text: body };
@@ -2432,7 +2498,7 @@
     function updateCategoryDropdown() {
       const select = document.getElementById("categoryFilter");
       const current = select.value;
-      const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort((a, b) =>
+      const cats = [...new Set(products.filter(isProductVisibleInRateio).map(p => p.category).filter(Boolean))].sort((a, b) =>
         a.localeCompare(b, "pt-BR", { sensitivity: "base" })
       );
       select.innerHTML = `<option value="ALL">Todas as Categorias</option>` +
@@ -2450,11 +2516,8 @@
 
       const sortedList = sortProductsAlphabetically(products);
       const filtered = sortedList.filter(p => {
-        // Somente produtos de laboratórios abertos e com valor de Rateio definido
-        if (!isProductLabOpen(p)) return false;
-        if (Number(p.fullPrice || 0) <= 0) return false;
+        if (!isProductVisibleInRateio(p)) return false;
 
-        // Filtro por laboratório clicado
         if (selectedLabId !== "ALL_OPEN") {
           const selLab = getLabById(selectedLabId);
           const matchById = p.laboratoryId === selectedLabId;
@@ -2534,17 +2597,17 @@
                     <p class="font-extrabold text-blue-950 text-sm">${formatBRL(p.fullPrice)}</p>
                   </div>
                 </div>
-                ${!isFree ? `
+                ${!isFree && boxTotalValue > 0 ? `
                   <div class="pt-1.5 border-t border-blue-100 flex items-center justify-between text-[11px]">
                     <span class="text-slate-600">Valor do Box (10 pçs):</span>
                     <strong class="text-blue-900">${formatBRL(boxTotalValue)}</strong>
                   </div>
-                ` : `
+                ` : isFree ? `
                   <div class="pt-1.5 border-t border-blue-100 flex items-center justify-between text-[11px]">
                     <span class="text-emerald-700 font-medium">Modalidade:</span>
                     <strong class="text-emerald-700">Pedido individual livre</strong>
                   </div>
-                `}
+                ` : ''}
               </div>
             </div>
 
@@ -2613,7 +2676,9 @@
       }
 
       const ok = confirm(
-        `Atenção: Ao cancelar "${res.productName}", o valor da reserva (${formatBRL(res.depositPrice)}) ficará retido como CRÉDITO.\n\nDeseja confirmar?`
+        `Atenção: Ao cancelar "${res.productName}", o valor da reserva (${formatBRL(res.depositPrice)}) ficará retido como CRÉDITO.
+
+Deseja confirmar?`
       );
       if (!ok) return;
 
@@ -2936,9 +3001,16 @@
         const readyCount = summary.readyToPayRes.length;
         const cleanPhone = (u.phone || "").replace(/\D/g, "");
         const waPhone = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
-        const itemsBulletList = summary.readyToPayRes.map(r => `• ${r.productName}: ${formatBRL(r.remainingValue)}`).join("\n");
+        const itemsBulletList = summary.readyToPayRes.map(r => `• ${r.productName}: ${formatBRL(r.remainingValue)}`).join("
+");
         const wppMessage = encodeURIComponent(
-          `Olá ${u.name}!\n\nO seu pedido na *${BRAND_NAME}* está habilitado para pagamento:\n\n${itemsBulletList}\n• Taxa de manuseio/embalo: +${formatBRL(summary.settlementHandlingFee)}\n• *Total: ${formatBRL(summary.netToPayWithHandling)}*`
+          `Olá ${u.name}!
+
+O seu pedido na *${BRAND_NAME}* está habilitado para pagamento:
+
+${itemsBulletList}
+• Taxa de manuseio/embalo: +${formatBRL(summary.settlementHandlingFee)}
+• *Total: ${formatBRL(summary.netToPayWithHandling)}*`
         );
 
         return `
@@ -3262,9 +3334,9 @@
       const laboratoryId = document.getElementById("prodLabSelect").value;
       const labObj = getLabById(laboratoryId);
       const laboratoryName = labObj ? labObj.name : "Geral";
-      const depositPrice = Number(document.getElementById("prodDeposit").value);
-      const fullPrice = Number(document.getElementById("prodFull").value);
-      const boxPrice = Number(document.getElementById("prodBoxPrice").value);
+      const depositPrice = Number(document.getElementById("prodDeposit").value || 0);
+      const fullPrice = Number(document.getElementById("prodFull").value || 0);
+      const boxPrice = Number(document.getElementById("prodBoxPrice").value || 0);
       const category = document.getElementById("prodCategory").value.trim() || "Geral";
 
       if (!laboratoryId) { alert("Selecione o Laboratório do produto!"); return; }
@@ -3276,6 +3348,7 @@
         depositPrice,
         fullPrice,
         boxPrice,
+        showInRateio: fullPrice > 0,
         directUnitPrice: 0,
         directBoxPrice: 0,
         category,
@@ -3287,6 +3360,14 @@
       document.getElementById("prodDeposit").value = 20;
     };
 
+    window.toggleProductRateioVisibility = async function (productId, prodName, currentShow) {
+      const nextState = !currentShow;
+      await updateDoc(doc(db, COL.products, productId), {
+        showInRateio: nextState
+      });
+      await logAdminAudit(nextState ? "Ativou Produto no Rateio" : "Ocultou Produto do Rateio", `Produto: ${prodName}`);
+    };
+
     window.editProductPrices = async function (productId, prodName, currentDeposit, currentFull, currentBox) {
       if (!verifyCurrentAdminPassword()) return;
 
@@ -3295,13 +3376,13 @@
       const nd = Number(d.replace(",", ".").trim());
       if (isNaN(nd) || nd < 0) { alert("Valor de sinal inválido."); return; }
 
-      const f = prompt(`Editar VALOR UNITÁRIO / POR PEÇA (R$) para "${prodName}":`, Number(currentFull || 0).toFixed(2));
+      const f = prompt(`Editar VALOR UNITÁRIO / POR PEÇA (R$) no RATEIO para "${prodName}" (Digite 0 para ocultar do Rateio):`, Number(currentFull || 0).toFixed(2));
       if (f === null) return;
       const nf = Number(f.replace(",", ".").trim());
-      if (isNaN(nf) || nf <= 0) { alert("Valor unitário inválido."); return; }
+      if (isNaN(nf) || nf < 0) { alert("Valor unitário inválido."); return; }
 
       const defaultBox = currentBox !== undefined && currentBox !== null ? Number(currentBox) : nf * 10;
-      const b = prompt(`Editar VALOR DO BOX (10 PÇS) (R$) para "${prodName}" (Independente do unitário):`, defaultBox.toFixed(2));
+      const b = prompt(`Editar VALOR DO BOX (10 PÇS) (R$) no RATEIO para "${prodName}" (Independente do unitário):`, defaultBox.toFixed(2));
       if (b === null) return;
       const nb = Number(b.replace(",", ".").trim());
       if (isNaN(nb) || nb < 0) { alert("Valor do Box inválido."); return; }
@@ -3309,7 +3390,8 @@
       await updateDoc(doc(db, COL.products, productId), {
         depositPrice: nd,
         fullPrice: nf,
-        boxPrice: nb
+        boxPrice: nb,
+        showInRateio: nf > 0
       });
       await logAdminAudit("Alterou Preços", `Produto: ${prodName} | Sinal: ${formatBRL(nd)} | Unitário: ${formatBRL(nf)} | Box: ${formatBRL(nb)}`);
     };
@@ -3330,11 +3412,10 @@
 
         if (!name || isNaN(depositPrice) || isNaN(fullPrice)) continue;
 
-        // Procura ou cria laboratório automaticamente
         let labObj = laboratories.find(l => (l.name || "").toLowerCase() === (labNameRaw || "").toLowerCase());
         if (!labObj && labNameRaw) {
           const newLabRef = await addDoc(collection(db, COL.laboratories), {
-            name: labNameRaw, description: "", isOpen: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
+            name: labNameRaw, description: "", isOpen: true, showInRateio: true, showInDirect: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
           });
           labObj = { id: newLabRef.id, name: labNameRaw };
         }
@@ -3346,6 +3427,7 @@
           depositPrice,
           boxPrice: isNaN(boxPrice) ? fullPrice * 10 : boxPrice,
           fullPrice,
+          showInRateio: fullPrice > 0,
           directUnitPrice: 0,
           directBoxPrice: 0,
           category: category || "Geral",
@@ -3369,19 +3451,27 @@
       if (!tbody) return;
 
       tbody.innerHTML = products.map(p => {
-        const info = getBoxesInfo(p.id);
         const boxVal = p.boxPrice !== undefined && p.boxPrice !== null ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
         const labName = getProductLabName(p);
+        const visibleInRateio = p.showInRateio !== false && Number(p.fullPrice || 0) > 0;
 
         return `
           <tr>
             <td class="p-3 font-bold text-blue-950">${p.name}</td>
             <td class="p-3 text-blue-700 font-semibold">🧪 ${labName}</td>
-            <td class="p-3 text-slate-600">${p.category || "-"}</td>
             <td class="p-3 text-emerald-700 font-semibold">${formatBRL(p.depositPrice)}</td>
-            <td class="p-3 text-blue-700 font-bold">${formatBRL(p.fullPrice)}</td>
-            <td class="p-3 text-blue-950 font-bold">${formatBRL(boxVal)}</td>
-            <td class="p-3 text-slate-700">${info.total} pçs</td>
+            <td class="p-3 text-blue-700 font-bold">${Number(p.fullPrice || 0) > 0 ? formatBRL(p.fullPrice) : '<span class="text-slate-400">Não definido</span>'}</td>
+            <td class="p-3 text-blue-950 font-bold">${boxVal > 0 ? formatBRL(boxVal) : '<span class="text-slate-400">Não definido</span>'}</td>
+            <td class="p-3">
+              <button type="button" onclick="toggleProductRateioVisibility('${p.id}', '${p.name.replace(/'/g, "")}', ${visibleInRateio})"
+                class="px-2.5 py-1 rounded-full text-[10px] font-bold transition ${
+                  visibleInRateio
+                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                    : 'bg-slate-200 text-slate-600 border border-slate-300'
+                }">
+                ${visibleInRateio ? '🟢 Ativo no Rateio' : '⚪ Oculto no Rateio'}
+              </button>
+            </td>
             <td class="p-3 text-right space-x-2 whitespace-nowrap">
               <button type="button" onclick="editProductPrices('${p.id}', '${p.name.replace(/'/g, "")}', ${p.depositPrice}, ${p.fullPrice}, ${boxVal})"
                 class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold">
