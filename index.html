@@ -213,7 +213,7 @@
           </div>
 
           <div class="pt-2 flex flex-wrap gap-2">
-            <a href="venda-direta_lm.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs shadow-sm transition">
+            <a href="venda-direta.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs shadow-sm transition">
               ⚡ Ir para Venda Direta &rarr;
             </a>
             <a id="gateWhatsappGroupBtn" href="#" target="_blank" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs shadow-sm transition">
@@ -314,7 +314,7 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <a href="venda-direta_lm.html" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-blue-700 border border-blue-200 text-xs font-bold transition" title="Ir para Venda Direta">
+          <a href="venda-direta.html" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-blue-700 border border-blue-200 text-xs font-bold transition" title="Ir para Venda Direta">
             ⚡ <span class="hidden md:inline">Venda Direta</span><span class="md:hidden">Direta</span>
           </a>
 
@@ -401,7 +401,7 @@
           </p>
         </div>
         <div class="flex gap-2">
-          <a href="venda-direta_lm.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold shrink-0">
+          <a href="venda-direta.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold shrink-0">
             Ir p/ Venda Direta
           </a>
           <button type="button" onclick="openMyOrdersModal('summary')" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">
@@ -509,7 +509,7 @@
     <!-- Rodapé Oficial Tonelada Tecnologia -->
     <footer class="bg-white border-t border-blue-100 text-slate-600 py-5 px-4 text-center text-xs mt-auto">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>© <strong>L&M Peptídeos</strong> — Rateio & Compra Coletiva • <a href="venda-direta_lm.html" class="text-blue-600 font-bold underline">Acessar Venda Direta</a></span>
+        <span>© <strong>L&M Peptídeos</strong> — Rateio & Compra Coletiva • <a href="venda-direta.html" class="text-blue-600 font-bold underline">Acessar Venda Direta</a></span>
         <span>
           Desenvolvido pela <strong class="text-blue-600 font-bold">Tonelada Tecnologia</strong> — <span class="italic">uma tecnologia de peso</span>.
         </span>
@@ -1936,17 +1936,9 @@
         saveCartState();
         closeCartModal();
 
-        let msg = `✅ Reserva de sinais confirmada na ${BRAND_NAME} (${currentCycle.shortTitle}), ${currentUser.name}!
-
-`;
-        msg += `• Total de peças reservadas: ${summary.totalPieces} peça(s)
-• Total de sinais pagos: ${formatBRL(summary.totalDeposit)}
-
-`;
-        if (completedAlerts.length > 0) msg += `🎉 ITENS HABILITADOS PARA QUITAÇÃO:
-${completedAlerts.join("")}
-
-`;
+        let msg = `✅ Reserva de sinais confirmada na ${BRAND_NAME} (${currentCycle.shortTitle}), ${currentUser.name}!\n\n`;
+        msg += `• Total de peças reservadas: ${summary.totalPieces} peça(s)\n• Total de sinais pagos: ${formatBRL(summary.totalDeposit)}\n\n`;
+        if (completedAlerts.length > 0) msg += `🎉 ITENS HABILITADOS PARA QUITAÇÃO:\n${completedAlerts.join("\n")}\n\n`;
         alert(msg);
       } catch (err) {
         alert("Erro ao registrar pedido do carrinho: " + err.message);
@@ -2177,33 +2169,21 @@ ${completedAlerts.join("")}
         });
       });
 
-      let body = `RELATÓRIO DE FECHAMENTO — ${BRAND_NAME.toUpperCase()} (${cycleObj.shortTitle.toUpperCase()})
-`;
-      body += `Período: ${cycleObj.label}
-Total de Boxes Fechados neste ciclo: ${completedBoxesReport.length}
-====================================================
-
-`;
+      let body = `RELATÓRIO DE FECHAMENTO — ${BRAND_NAME.toUpperCase()} (${cycleObj.shortTitle.toUpperCase()})\n`;
+      body += `Período: ${cycleObj.label}\nTotal de Boxes Fechados neste ciclo: ${completedBoxesReport.length}\n====================================================\n\n`;
 
       if (completedBoxesReport.length === 0) {
-        body += `Nenhum Box completou neste ciclo.
-`;
+        body += `Nenhum Box completou neste ciclo.\n`;
       } else {
         completedBoxesReport.forEach(({ product: p, box }) => {
           const remaining = Math.max(0, Number(p.fullPrice) - Number(p.depositPrice));
           const titleBox = box.isNoBoxLimit ? `LIBERAÇÃO IMEDIATA (${box.members.length} pçs)` : `BOX #${box.boxNumber} (10/10 COMPLETO)`;
-          body += `PRODUTO: ${p.name} [${getProductLabName(p)}] — ${titleBox} - Fechado em ${formatDateOnly(box.closedAtMs)}
-`;
-          body += `Sinal: ${formatBRL(p.depositPrice)} | Unitário: ${formatBRL(p.fullPrice)} | Restante: ${formatBRL(remaining)}
-`;
+          body += `PRODUTO: ${p.name} [${getProductLabName(p)}] — ${titleBox} - Fechado em ${formatDateOnly(box.closedAtMs)}\n`;
+          body += `Sinal: ${formatBRL(p.depositPrice)} | Unitário: ${formatBRL(p.fullPrice)} | Restante: ${formatBRL(remaining)}\n`;
           box.members.forEach((m, idx) => {
-            body += `  #${idx + 1} - ${m.clientName} | Tel: ${m.clientWhatsapp} | E-mail: ${m.clientEmail || '-'}
-`;
+            body += `  #${idx + 1} - ${m.clientName} | Tel: ${m.clientWhatsapp} | E-mail: ${m.clientEmail || '-'}\n`;
           });
-          body += `
-----------------------------------------------------
-
-`;
+          body += `\n----------------------------------------------------\n\n`;
         });
       }
       return { count: completedBoxesReport.length, text: body };
@@ -2633,9 +2613,7 @@ Total de Boxes Fechados neste ciclo: ${completedBoxesReport.length}
       }
 
       const ok = confirm(
-        `Atenção: Ao cancelar "${res.productName}", o valor da reserva (${formatBRL(res.depositPrice)}) ficará retido como CRÉDITO.
-
-Deseja confirmar?`
+        `Atenção: Ao cancelar "${res.productName}", o valor da reserva (${formatBRL(res.depositPrice)}) ficará retido como CRÉDITO.\n\nDeseja confirmar?`
       );
       if (!ok) return;
 
@@ -2958,15 +2936,9 @@ Deseja confirmar?`
         const readyCount = summary.readyToPayRes.length;
         const cleanPhone = (u.phone || "").replace(/\D/g, "");
         const waPhone = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
-        const itemsBulletList = summary.readyToPayRes.map(r => `• ${r.productName}: ${formatBRL(r.remainingValue)}`).join("");
+        const itemsBulletList = summary.readyToPayRes.map(r => `• ${r.productName}: ${formatBRL(r.remainingValue)}`).join("\n");
         const wppMessage = encodeURIComponent(
-          `Olá ${u.name}!
-
-O seu pedido na *${BRAND_NAME}* está habilitado para pagamento:
-
-${itemsBulletList}
-• Taxa de manuseio/embalo: +${formatBRL(summary.settlementHandlingFee)}
-• *Total: ${formatBRL(summary.netToPayWithHandling)}*`
+          `Olá ${u.name}!\n\nO seu pedido na *${BRAND_NAME}* está habilitado para pagamento:\n\n${itemsBulletList}\n• Taxa de manuseio/embalo: +${formatBRL(summary.settlementHandlingFee)}\n• *Total: ${formatBRL(summary.netToPayWithHandling)}*`
         );
 
         return `
@@ -3036,6 +3008,7 @@ ${itemsBulletList}
     window.renderAdminTracking = function () {
       const container = document.getElementById("adminTrackingList");
       if (!container) return;
+
       const q = (document.getElementById("adminTrackingSearch")?.value || "").toLowerCase().trim();
       const completedBoxes = [];
 
@@ -3051,7 +3024,7 @@ ${itemsBulletList}
       });
 
       if (completedBoxes.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500">Nenhum Box fechado encontrado.</p>`;
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">Nenhum item fechado encontrado.</div>`;
         return;
       }
 
@@ -3063,28 +3036,38 @@ ${itemsBulletList}
       });
 
       container.innerHTML = Array.from(groupsByDate.entries()).map(([dateStr, items]) => {
-        const safeDateId = dateStr.replace(/\//g, "-");
+        const safeDateId = dateStr.replace(/[^a-zA-Z0-9]/g, "_");
         return `
-          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-            <div class="px-4 py-3 bg-blue-50 border-b border-blue-100 space-y-2">
-              <span class="text-xs font-bold text-blue-950">📅 Data: ${dateStr}</span>
-              <div class="flex gap-2">
-                <input id="bulk-trk-${safeDateId}" type="text" placeholder="Aplicar informação para todos desta data..."
-                  class="flex-1 bg-white border border-slate-300 text-slate-900 rounded-lg px-3 py-1.5 text-xs outline-none" />
+          <div class="bg-white border border-blue-100 rounded-2xl overflow-hidden shadow-sm">
+            <div class="p-4 bg-blue-50 border-b border-blue-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs">📅 ${dateStr}</span>
+                <span class="text-xs text-slate-600">${items.length} item(ns)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="bulk-trk-${safeDateId}" type="text" placeholder="Escrever info para toda a data..."
+                  class="bg-white border border-slate-300 text-slate-900 rounded-lg px-2.5 py-1.5 text-xs sm:w-64 outline-none" />
                 <button type="button" onclick="saveBulkTrackingForDate('${dateStr}', '${safeDateId}')"
-                  class="px-4 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-xs">Aplicar a Todos</button>
+                  class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-xs">
+                  Aplicar na Data
+                </button>
               </div>
             </div>
             <div class="divide-y divide-slate-200">
               ${items.map(({ product: p, box }) => {
                 const trk = box.trackingData || {};
+                const key = box.trackingKey;
                 return `
-                  <div class="p-4 flex flex-col sm:flex-row gap-2.5 items-center">
-                    <span class="font-bold text-blue-950 text-xs sm:w-1/3">${p.name} (Box #${box.boxNumber})</span>
-                    <input id="trk-info-${box.trackingKey}" type="text" value="${trk.infoText || ''}" placeholder="Rastreio individual..."
-                      class="flex-1 bg-slate-50 border border-slate-300 text-slate-900 rounded-lg px-3 py-1.5 text-xs" />
-                    <button type="button" onclick="saveBoxTracking('${p.id}', ${box.boxNumber}, '${p.name.replace(/'/g, "")}', '${dateStr}')"
-                      class="px-3.5 py-1.5 rounded-lg bg-blue-950 text-white font-semibold text-xs">Salvar</button>
+                  <div class="p-4 space-y-2 text-xs">
+                    <div class="font-bold text-blue-950">${p.name} (Box #${box.boxNumber})</div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <textarea id="trk-info-${key}" rows="2" placeholder="Digite código de rastreio e status..."
+                        class="flex-1 bg-slate-50 border border-slate-300 text-slate-900 rounded-lg px-3 py-2 text-xs outline-none">${trk.infoText || ''}</textarea>
+                      <button type="button" onclick="saveBoxTracking('${p.id}', ${box.boxNumber}, '${p.name.replace(/'/g, "")}', '${dateStr}')"
+                        class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold text-xs shrink-0">
+                        Salvar Info
+                      </button>
+                    </div>
                   </div>
                 `;
               }).join("")}
@@ -3094,125 +3077,80 @@ ${itemsBulletList}
       }).join("");
     };
 
-    // --- ADMIN RATEIOS ---
-    window.renderWeeklyRevenue = function () {
-      const selector = document.getElementById("weeklySelector");
-      const cardsEl = document.getElementById("weeklySummaryCards");
-      const tableEl = document.getElementById("weeklyHistoryTable");
-      if (!selector || !cardsEl || !tableEl) return;
-
-      const cyclesMap = new Map();
-      const currentCycle = getRateioCycleInfo(Date.now());
-      cyclesMap.set(currentCycle.key, { ...currentCycle, reservationsCount: 0, depositsTotal: 0, fullPaymentsTotal: 0, grandTotal: 0 });
-
-      reservations.forEach(r => {
-        const cRes = getRateioCycleInfo(r.createdAtMs || Date.now());
-        if (!cyclesMap.has(cRes.key)) cyclesMap.set(cRes.key, { ...cRes, reservationsCount: 0, depositsTotal: 0, fullPaymentsTotal: 0, grandTotal: 0 });
-        const entry = cyclesMap.get(cRes.key);
-        entry.reservationsCount += 1;
-        entry.depositsTotal += Number(r.depositPrice || 0);
-        entry.grandTotal += Number(r.depositPrice || 0);
-
-        if (r.paidFull && r.status !== "CANCELLED") {
-          const cPaid = getRateioCycleInfo(r.paidFullAtMs || r.createdAtMs || Date.now());
-          if (!cyclesMap.has(cPaid.key)) cyclesMap.set(cPaid.key, { ...cPaid, reservationsCount: 0, depositsTotal: 0, fullPaymentsTotal: 0, grandTotal: 0 });
-          const paidEntry = cyclesMap.get(cPaid.key);
-          const rem = Math.max(0, Number(r.fullPrice || 0) - Number(r.depositPrice || 0));
-          paidEntry.fullPaymentsTotal += rem;
-          paidEntry.grandTotal += rem;
-        }
-      });
-
-      const sortedCycles = Array.from(cyclesMap.values()).sort((a, b) => b.startMs - a.startMs);
-      const prevSelected = selector.value;
-      selector.innerHTML = sortedCycles.map(w => `<option value="${w.key}">${w.label}</option>`).join("");
-      if (prevSelected && cyclesMap.has(prevSelected)) selector.value = prevSelected;
-      const selectedCycle = cyclesMap.get(selector.value) || sortedCycles[0];
-
-      cardsEl.innerHTML = `
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-slate-500">Sinais Arrecadados (${selectedCycle.reservationsCount} reservas)</p>
-          <p class="text-xl font-extrabold text-blue-600 mt-1">${formatBRL(selectedCycle.depositsTotal)}</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-slate-500">Restantes Quitados no Ciclo</p>
-          <p class="text-xl font-extrabold text-blue-950 mt-1">${formatBRL(selectedCycle.fullPaymentsTotal)}</p>
-        </div>
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-emerald-800 font-semibold">Total Geral (${selectedCycle.shortTitle})</p>
-          <p class="text-2xl font-extrabold text-emerald-700 mt-1">${formatBRL(selectedCycle.grandTotal)}</p>
-        </div>
-      `;
-
-      tableEl.innerHTML = sortedCycles.map(w => `
-        <tr>
-          <td class="p-3 font-medium text-blue-950">${w.label}</td>
-          <td class="p-3 text-slate-600">${w.reservationsCount}</td>
-          <td class="p-3 text-blue-600 font-semibold">${formatBRL(w.depositsTotal)}</td>
-          <td class="p-3 text-slate-800 font-semibold">${formatBRL(w.fullPaymentsTotal)}</td>
-          <td class="p-3 text-right font-extrabold text-emerald-700">${formatBRL(w.grandTotal)}</td>
-          <td class="p-3 text-center">
-            <button type="button" onclick="triggerWeeklyReportEmail(true, '${w.key}')" class="px-2 py-0.5 rounded text-[10px] bg-blue-50 text-blue-700 border border-blue-200">Enviar E-mail</button>
-          </td>
-        </tr>
-      `).join("");
+    // --- ADMIN CLIENTES ---
+    window.adminSetClientHandlingFee = async function (userId, clientName, inputId) {
+      if (!verifyCurrentAdminPassword()) return;
+      const inputEl = document.getElementById(inputId);
+      const rawVal = (inputEl?.value || "").replace(",", ".").trim();
+      if (rawVal === "") {
+        await updateDoc(doc(db, COL.users, userId), { customHandlingFee: null });
+        await logAdminAudit("Removeu Taxa Manuseio/Embalo", `Cliente: ${clientName}`);
+        alert(`Taxa de manuseio/embalo limpa para ${clientName} (voltou para R$ 0,00).`);
+        return;
+      }
+      const feeNum = Number(rawVal);
+      if (isNaN(feeNum) || feeNum < 0) { alert("Informe um valor numérico válido (ex: 69.99 ou 0)."); return; }
+      await updateDoc(doc(db, COL.users, userId), { customHandlingFee: Number(feeNum.toFixed(2)) });
+      await logAdminAudit("Definiu Taxa Manuseio/Embalo", `Cliente: ${clientName} | Valor: ${formatBRL(feeNum)}`);
+      alert(`Taxa de manuseio/embalo de ${formatBRL(feeNum)} lançada para ${clientName}!`);
     };
 
-    window.setReservationPaymentStatus = async function (resId, method) {
-      const res = reservations.find(r => r.id === resId);
-      const isClearing = !method;
-      await updateDoc(doc(db, COL.reservations, resId), {
-        paidFull: !isClearing, paidMethod: isClearing ? "" : method, paidFullAtMs: isClearing ? null : Date.now()
-      });
-      if (res) await logAdminAudit(isClearing ? "Desmarcou quitação" : `Quitado via ${method}`, `Cliente: ${res.clientName} | ${res.productName}`);
+    window.adminSettleAllReadyForClient = async function (userId, clientName, method = "PIX") {
+      const user = users.find(u => u.id === userId);
+      if (!user) return;
+      const summary = getClientFinancialSummary(user);
+      if (summary.readyToPayRes.length === 0) return;
+
+      const labelMethod = method === "CARTAO_CREDITO" ? "CARTÃO DE CRÉDITO" : "PIX";
+      if (!verifyCurrentAdminPassword()) return;
+
+      const ok = confirm(`Confirmar pagamento via ${labelMethod} de ${formatBRL(summary.netToPayWithHandling)} (incluindo taxa de manuseio ${formatBRL(summary.settlementHandlingFee)}) para "${clientName}"?`);
+      if (!ok) return;
+
+      const nowMs = Date.now();
+      for (const r of summary.readyToPayRes) {
+        await updateDoc(doc(db, COL.reservations, r.id), {
+          paidFull: true, paidMethod: method, paidFullAtMs: nowMs, paidByAdmin: currentAdmin.name
+        });
+      }
+      await updateDoc(doc(db, COL.users, userId), { customHandlingFee: null });
+      await logAdminAudit(`Quitou Itens (${labelMethod})`, `Cliente: ${clientName} | Valor: ${formatBRL(summary.netToPayWithHandling)}`);
+      alert(`Quitação via ${labelMethod} confirmada para ${clientName}!`);
     };
 
     window.adminAddProductToClient = async function (userId) {
       const selectEl = document.getElementById(`admin-add-prod-${userId}`);
-      if (!selectEl || !selectEl.value || !verifyCurrentAdminPassword()) return;
-
+      const qtyEl = document.getElementById(`admin-add-qty-${userId}`);
+      const productId = selectEl?.value;
+      const qty = Math.max(1, parseInt(qtyEl?.value || "1", 10));
       const user = users.find(u => u.id === userId);
-      const prod = products.find(p => p.id === selectEl.value);
-      if (!user || !prod) return;
+      const product = products.find(p => p.id === productId);
+      if (!user || !product) { alert("Selecione um produto."); return; }
 
-      const nowMs = Date.now();
-      const cycleInfo = getRateioCycleInfo(nowMs);
+      if (!verifyCurrentAdminPassword()) return;
 
-      await addDoc(collection(db, COL.reservations), {
-        productId: prod.id, productName: prod.name, laboratoryName: getProductLabName(prod), userId: user.id,
-        clientName: user.name, clientEmail: user.email, clientWhatsapp: user.phone,
-        paymentMethod: "PIX", pixKeyUsed: storeConfig.pixKey || "",
-        depositPrice: Number(prod.depositPrice), fullPrice: Number(prod.fullPrice),
-        status: "ACTIVE", paidFull: false, paidMethod: "", paidFullAtMs: null,
-        weekKey: cycleInfo.key, cycleNumber: cycleInfo.cycleNumber, cycleLabel: cycleInfo.shortTitle,
-        createdAtMs: nowMs, createdAt: serverTimestamp()
-      });
-      alert(`Produto "${prod.name}" adicionado!`);
+      let baseMs = Date.now();
+      for (let i = 0; i < qty; i++) {
+        const itemMs = baseMs++;
+        const cycleInfo = getRateioCycleInfo(itemMs);
+        await addDoc(collection(db, COL.reservations), {
+          batchId: `ADM-${Date.now()}`, productId: product.id, productName: product.name,
+          laboratoryName: getProductLabName(product),
+          userId: user.id, clientName: user.name, clientEmail: user.email, clientWhatsapp: user.phone,
+          paymentMethod: "PIX_ADMIN", depositPrice: Number(product.depositPrice), fullPrice: Number(product.fullPrice),
+          status: "ACTIVE", paidFull: false, paidMethod: "", paidFullAtMs: null,
+          weekKey: cycleInfo.key, cycleNumber: cycleInfo.cycleNumber, cycleLabel: cycleInfo.shortTitle,
+          addedByAdmin: currentAdmin.name, createdAtMs: itemMs, createdAt: serverTimestamp()
+        });
+      }
+      await logAdminAudit("Adicionou Peça ao Cliente", `Cliente: ${user.name} | ${qty}x ${product.name}`);
+      alert(`${qty}x ${product.name} adicionado(s) para ${user.name}!`);
     };
 
-    window.adminDeleteClientReservation = async function (resId, productName, clientName) {
+    window.adminDeleteReservation = async function (resId, productName, clientName) {
       if (!verifyCurrentAdminPassword()) return;
       await deleteDoc(doc(db, COL.reservations, resId));
-      await logAdminAudit("Excluiu reserva", `Cliente: ${clientName} | ${productName}`);
-    };
-
-    window.adminSetClientHandlingFee = async function (userId, clientName, inputIdOverride = null) {
-      const inputEl = document.getElementById(inputIdOverride || `admin-handling-fee-${userId}`);
-      if (!inputEl) return;
-      const rawVal = inputEl.value.trim();
-      const feeValue = rawVal === "" ? 0 : Number(rawVal.replace(",", "."));
-      if (isNaN(feeValue) || feeValue < 0) {
-        alert("Informe um valor válido para a taxa de manuseio e embalo (ex: 69.99 ou 0).");
-        return;
-      }
-
-      await updateDoc(doc(db, COL.users, userId), {
-        customHandlingFee: Number(feeValue.toFixed(2)),
-        handlingFeeUpdatedAtMs: Date.now(),
-        handlingFeeUpdatedBy: currentAdmin ? currentAdmin.name : "Admin"
-      });
-      await logAdminAudit("Definiu Taxa de Manuseio e Embalo", `Cliente: ${clientName} | Valor: ${formatBRL(feeValue)}`);
-      alert(`Taxa de Manuseio e Embalo de ${formatBRL(feeValue)} salva na conta de ${clientName}!`);
+      await logAdminAudit("Excluiu Peça de Cliente", `Cliente: ${clientName} | Produto: ${productName}`);
     };
 
     window.renderAdminClients = function () {
@@ -3224,124 +3162,100 @@ ${itemsBulletList}
         !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) || (u.phone || "").includes(q)
       );
 
-      if (filteredUsers.length === 0) { container.innerHTML = `<p class="text-xs text-slate-500">Nenhum cliente encontrado.</p>`; return; }
+      if (filteredUsers.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">Nenhum cliente encontrado.</div>`;
+        return;
+      }
 
-      const productOptions = sortProductsAlphabetically(products)
-        .map(p => `<option value="${p.id}">${p.name} [${getProductLabName(p)}] (Unitário: ${formatBRL(p.fullPrice)})</option>`)
-        .join("");
+      const productOptionsHtml = products.map(p =>
+        `<option value="${p.id}">${p.name} [${getProductLabName(p)}] (Sinal: ${formatBRL(p.depositPrice)} | Unitário: ${formatBRL(p.fullPrice)})</option>`
+      ).join("");
 
       container.innerHTML = filteredUsers.map(u => {
         const summary = getClientFinancialSummary(u);
         return `
-          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="bg-white border border-blue-100 rounded-2xl overflow-hidden shadow-sm">
+            <div class="p-4 bg-blue-50/70 border-b border-blue-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
-                <h4 class="font-bold text-blue-950 text-sm">${u.name}</h4>
-                <p class="text-xs text-slate-500">E-mail: ${u.email} • WhatsApp: ${u.phone}</p>
+                <h4 class="font-bold text-blue-950 text-base">${u.name}</h4>
+                <p class="text-xs text-slate-600">${u.email} • WhatsApp: ${u.phone}</p>
               </div>
-              <div class="text-right text-xs">
-                <p class="text-slate-600">Sinais: <strong class="text-blue-600">${formatBRL(summary.totalDepositsPaidActive)}</strong></p>
-                <p class="text-slate-600">Taxa Manuseio/Embalo: <strong class="text-blue-700">${formatBRL(summary.settlementHandlingFee)}</strong> ${summary.hasCustomHandling ? '<span class="text-[10px] text-emerald-700">(Definida)</span>' : '<span class="text-[10px] text-amber-700">(Não definida)</span>'}</p>
-                <p class="text-emerald-700 font-bold">Líquido a Cobrar: ${formatBRL(summary.netToPayWithHandling)}</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-white border border-blue-200 rounded-lg px-2.5 py-1.5 text-xs">
+                  <span class="font-semibold text-blue-950">📦 Manuseio/Embalo (R$):</span>
+                  <input id="admin-client-fee-${u.id}" type="number" step="0.01" min="0"
+                    value="${summary.hasCustomHandling ? Number(u.customHandlingFee).toFixed(2) : ''}"
+                    placeholder="0.00"
+                    class="w-24 bg-slate-50 border border-slate-300 text-slate-900 rounded px-2 py-0.5 text-xs font-bold outline-none" />
+                  <button type="button" onclick="adminSetClientHandlingFee('${u.id}', '${(u.name || '').replace(/'/g, "")}', 'admin-client-fee-${u.id}')"
+                    class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px]">
+                    Salvar Taxa
+                  </button>
+                </div>
+                ${summary.readyToPayRes.length > 0 ? `
+                  <button type="button" onclick="adminSettleAllReadyForClient('${u.id}', '${u.name.replace(/'/g, "")}', 'PIX')"
+                    class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                    ✓ Quitar via PIX (${formatBRL(summary.netToPayWithHandling)})
+                  </button>
+                  <button type="button" onclick="adminSettleAllReadyForClient('${u.id}', '${u.name.replace(/'/g, "")}', 'CARTAO_CREDITO')"
+                    class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs">
+                    💳 Quitar Cartão Crédito (${formatBRL(summary.netToPayWithHandling)})
+                  </button>
+                ` : ''}
               </div>
             </div>
 
-            <div class="bg-blue-50/70 border border-blue-200 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <label for="admin-handling-fee-${u.id}" class="font-semibold text-blue-950">
-                📦 Taxa de Manuseio e Embalo na Conta (R$):
-              </label>
-              <div class="flex items-center gap-2">
-                <input id="admin-handling-fee-${u.id}" type="number" step="0.01" min="0"
-                  value="${summary.hasCustomHandling ? Number(u.customHandlingFee).toFixed(2) : ''}"
-                  placeholder="Ex: 69.99"
-                  class="w-32 bg-white border border-slate-300 focus:border-blue-600 text-slate-900 rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none" />
-                <button type="button" onclick="adminSetClientHandlingFee('${u.id}', '${(u.name || '').replace(/'/g, "")}')"
-                  class="px-3 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-semibold text-xs">
-                  Salvar Taxa na Conta
-                </button>
-              </div>
-            </div>
-
-            <div class="flex gap-2">
-              <select id="admin-add-prod-${u.id}" class="flex-1 bg-slate-50 border border-slate-300 text-slate-900 rounded-lg px-3 py-1.5 text-xs">
-                <option value="">-- Selecione um produto para acrescentar --</option>
-                ${productOptions}
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-2 items-center">
+              <select id="admin-add-prod-${u.id}" class="flex-1 w-full bg-white border border-slate-300 text-slate-900 rounded-lg px-3 py-1.5 text-xs">
+                <option value="">-- Adicionar produto na conta deste cliente --</option>
+                ${productOptionsHtml}
               </select>
-              <button type="button" onclick="adminAddProductToClient('${u.id}')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-xs">
-                + Acrescentar
+              <input id="admin-add-qty-${u.id}" type="number" min="1" value="1" class="w-20 bg-white border border-slate-300 text-slate-900 rounded-lg px-2.5 py-1.5 text-xs text-center" />
+              <button type="button" onclick="adminAddProductToClient('${u.id}')" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-xs">
+                + Adicionar Peça
               </button>
             </div>
 
-            <div class="divide-y divide-slate-100">
-              ${summary.activeRes.map(r => `
-                <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span class="font-semibold text-blue-950">${r.productName} (${formatBRL(r.fullPrice)})</span>
-                  <div class="flex gap-1.5">
-                    ${r.paidFull ? `
-                      <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Pago (${r.paidMethod || 'PIX'}) ✓</span>
-                      <button type="button" onclick="setReservationPaymentStatus('${r.id}', '')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">Desmarcar</button>
-                    ` : `
-                      <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Quitar PIX</button>
-                      <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'Cartão de Crédito')" class="px-2 py-0.5 rounded bg-blue-600 text-white font-semibold">Quitar Cartão</button>
-                    `}
-                    <button type="button" onclick="adminDeleteClientReservation('${r.id}', '${r.productName.replace(/'/g, "")}', '${u.name.replace(/'/g, "")}')" class="px-2 py-0.5 rounded bg-red-50 text-red-600">Excluir</button>
-                  </div>
-                </div>
-              `).join("")}
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="p-3">Produto</th>
+                    <th class="p-3">Sinal</th>
+                    <th class="p-3">Unitário</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3 text-right">Ação</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${summary.activeRes.map(r => `
+                    <tr>
+                      <td class="p-3 font-bold text-blue-950">${r.productName}</td>
+                      <td class="p-3 text-blue-600 font-bold">${formatBRL(r.depositPrice)}</td>
+                      <td class="p-3 text-slate-800 font-semibold">${formatBRL(r.fullPrice)}</td>
+                      <td class="p-3">
+                        ${r.paidFull
+                          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Quitado (${r.paidMethod === 'CARTAO_CREDITO' ? 'Cartão' : 'PIX'})</span>`
+                          : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Pendente</span>`
+                        }
+                      </td>
+                      <td class="p-3 text-right">
+                        <button type="button" onclick="adminDeleteReservation('${r.id}', '${r.productName.replace(/'/g, "")}', '${u.name.replace(/'/g, "")}')"
+                          class="px-2.5 py-1 rounded bg-red-50 text-red-600 border border-red-200 font-semibold">
+                          Excluir
+                        </button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
             </div>
           </div>
         `;
       }).join("");
     };
 
-    window.renderAdminClosings = function () {
-      const container = document.getElementById("adminClosingsList");
-      if (!container) return;
-      const filter = document.getElementById("adminClosingFilter").value;
-
-      const allBoxCards = [];
-      sortProductsAlphabetically(products).forEach(p => {
-        const info = getBoxesInfo(p.id);
-        const remaining = Math.max(0, Number(p.fullPrice) - Number(p.depositPrice));
-        info.boxes.forEach(box => {
-          if (filter === "COMPLETED" && !box.isComplete) return;
-          if (filter === "IN_PROGRESS" && box.isComplete) return;
-          allBoxCards.push({ product: p, box, remaining });
-        });
-      });
-
-      if (allBoxCards.length === 0) { container.innerHTML = `<p class="text-xs text-slate-500">Nenhum box encontrado.</p>`; return; }
-
-      container.innerHTML = allBoxCards.map(({ product: p, box, remaining }) => `
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-            <div>
-              <span class="text-xs font-bold ${box.isComplete ? 'text-emerald-700' : 'text-blue-600'}">
-                ${box.isNoBoxLimit ? '✅ LIBERAÇÃO DIRETA' : box.isComplete ? `✅ BOX #${box.boxNumber} COMPLETO (10/10)` : `⏳ BOX #${box.boxNumber} (${box.members.length}/10)`}
-              </span>
-              <h4 class="font-bold text-blue-950 text-sm">${p.name} <span class="text-xs font-normal text-slate-500">[${getProductLabName(p)}]</span></h4>
-            </div>
-            <div class="text-xs text-slate-600">
-              Unitário: <strong>${formatBRL(p.fullPrice)}</strong> | Box: <strong>${formatBRL(p.boxPrice || p.fullPrice * 10)}</strong>
-            </div>
-          </div>
-          <div class="mt-2 divide-y divide-slate-100">
-            ${box.members.map((r, idx) => `
-              <div class="py-2 flex items-center justify-between text-xs">
-                <span><strong>#${idx + 1}</strong> ${r.clientName} (${r.clientWhatsapp})</span>
-                <div class="flex gap-1.5">
-                  ${r.paidFull ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Pago ✓</span>` : `
-                    <button type="button" onclick="setReservationPaymentStatus('${r.id}', 'PIX')" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">PIX Pago</button>
-                  `}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
-    };
-
-    // --- CADASTRO E EDIÇÃO INDEPENDENTE DE PRODUTOS ---
+    // --- ADMIN PRODUTOS (COM EDIÇÃO DE UNITÁRIO E BOX SEPARADOS) ---
     window.addSingleProduct = async function (e) {
       e.preventDefault();
       const name = document.getElementById("prodName").value.trim();
@@ -3351,193 +3265,231 @@ ${itemsBulletList}
       const depositPrice = Number(document.getElementById("prodDeposit").value);
       const fullPrice = Number(document.getElementById("prodFull").value);
       const boxPrice = Number(document.getElementById("prodBoxPrice").value);
+      const category = document.getElementById("prodCategory").value.trim() || "Geral";
 
-      if (!laboratoryId) {
-        alert("Selecione um Laboratório antes de salvar o produto (cadastre na aba Laboratórios caso ainda não exista).");
-        return;
-      }
+      if (!laboratoryId) { alert("Selecione o Laboratório do produto!"); return; }
 
       await addDoc(collection(db, COL.products), {
-        name, laboratoryId, laboratoryName, depositPrice, fullPrice, boxPrice,
-        category: document.getElementById("prodCategory").value.trim() || "Geral",
+        name,
+        laboratoryId,
+        laboratoryName,
+        depositPrice,
+        fullPrice,
+        boxPrice,
+        directUnitPrice: 0,
+        directBoxPrice: 0,
+        category,
         createdAt: serverTimestamp()
       });
-      await logAdminAudit("Cadastrou produto", `${name} [${laboratoryName}] | Unitário: ${formatBRL(fullPrice)} | Box: ${formatBRL(boxPrice)}`);
+
+      await logAdminAudit("Cadastrou Produto", `${name} | Lab: ${laboratoryName} | Unitário: ${formatBRL(fullPrice)} | Box: ${formatBRL(boxPrice)}`);
       e.target.reset();
-      document.getElementById("prodDeposit").value = "20";
-      alert(`Produto cadastrado na ${BRAND_NAME} com valores independentes!`);
+      document.getElementById("prodDeposit").value = 20;
     };
 
-    window.editProductPrice = async function (productId, prodName, currentFullPrice, currentBoxPrice, currentDepositPrice = 20) {
-      const depInput = prompt(
-        `Editar valores do RATEIO para "${prodName}" (sem precisar de senha)\n\n1) Digite o novo VALOR DO SINAL (ex: 20.00):`,
-        Number(currentDepositPrice || 20).toFixed(2)
-      );
-      if (depInput === null) return;
-      const newDepPrice = Number(depInput.replace(",", ".").trim());
-      if (isNaN(newDepPrice) || newDepPrice < 0) { alert("Valor do sinal inválido!"); return; }
+    window.editProductPrices = async function (productId, prodName, currentDeposit, currentFull, currentBox) {
+      if (!verifyCurrentAdminPassword()) return;
 
-      const unitInput = prompt(
-        `2) Digite o novo VALOR UNITÁRIO DO RATEIO (por peça) para "${prodName}" (ex: 350.00):`,
-        Number(currentFullPrice || 0).toFixed(2)
-      );
-      if (unitInput === null) return;
-      const newUnitPrice = Number(unitInput.replace(",", ".").trim());
-      if (isNaN(newUnitPrice) || newUnitPrice <= 0) { alert("Valor unitário inválido!"); return; }
+      const d = prompt(`Editar VALOR DO SINAL (R$) para "${prodName}":`, Number(currentDeposit || 0).toFixed(2));
+      if (d === null) return;
+      const nd = Number(d.replace(",", ".").trim());
+      if (isNaN(nd) || nd < 0) { alert("Valor de sinal inválido."); return; }
 
-      const defaultBox = currentBoxPrice !== undefined && currentBoxPrice !== null ? Number(currentBoxPrice) : newUnitPrice * 10;
-      const boxInput = prompt(
-        `3) Digite o novo VALOR DO BOX (10 peças) DO RATEIO para "${prodName}" (ex: 3200.00):`,
-        defaultBox.toFixed(2)
-      );
-      if (boxInput === null) return;
-      const newBoxPrice = Number(boxInput.replace(",", ".").trim());
-      if (isNaN(newBoxPrice) || newBoxPrice <= 0) { alert("Valor do Box inválido!"); return; }
+      const f = prompt(`Editar VALOR UNITÁRIO / POR PEÇA (R$) para "${prodName}":`, Number(currentFull || 0).toFixed(2));
+      if (f === null) return;
+      const nf = Number(f.replace(",", ".").trim());
+      if (isNaN(nf) || nf <= 0) { alert("Valor unitário inválido."); return; }
 
-      await updateDoc(doc(db, COL.products, productId), { depositPrice: newDepPrice, fullPrice: newUnitPrice, boxPrice: newBoxPrice });
-      await logAdminAudit("Alterou valores do Rateio", `${prodName} | Sinal: ${formatBRL(newDepPrice)} | Unitário: ${formatBRL(newUnitPrice)} | Box: ${formatBRL(newBoxPrice)}`);
-      alert(`Valores do Rateio atualizados!\nSinal: ${formatBRL(newDepPrice)}\nUnitário: ${formatBRL(newUnitPrice)}\nBox (10 pçs): ${formatBRL(newBoxPrice)}`);
+      const defaultBox = currentBox !== undefined && currentBox !== null ? Number(currentBox) : nf * 10;
+      const b = prompt(`Editar VALOR DO BOX (10 PÇS) (R$) para "${prodName}" (Independente do unitário):`, defaultBox.toFixed(2));
+      if (b === null) return;
+      const nb = Number(b.replace(",", ".").trim());
+      if (isNaN(nb) || nb < 0) { alert("Valor do Box inválido."); return; }
+
+      await updateDoc(doc(db, COL.products, productId), {
+        depositPrice: nd,
+        fullPrice: nf,
+        boxPrice: nb
+      });
+      await logAdminAudit("Alterou Preços", `Produto: ${prodName} | Sinal: ${formatBRL(nd)} | Unitário: ${formatBRL(nf)} | Box: ${formatBRL(nb)}`);
     };
 
     window.importBulkProducts = async function () {
       const raw = document.getElementById("bulkInput").value.trim();
       if (!raw) return;
-      const lines = raw.split(/\r?\n/).filter(l => l.trim());
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let count = 0;
 
       for (const line of lines) {
         const parts = line.split(";").map(s => s.trim());
-        const name = parts[0];
-        const labName = parts[1] || "Geral";
-        const dep = Number(parts[2]);
-        const boxVal = Number(parts[3]);
-        const pieceVal = Number(parts[4]);
-        const cat = parts[5] || "Geral";
+        if (parts.length < 5) continue;
+        const [name, labNameRaw, depStr, boxStr, fullStr, category] = parts;
+        const depositPrice = Number(depStr.replace(",", "."));
+        const boxPrice = Number(boxStr.replace(",", "."));
+        const fullPrice = Number(fullStr.replace(",", "."));
 
-        if (!name || isNaN(dep) || isNaN(pieceVal) || pieceVal <= 0) continue;
-        const finalBoxVal = (!isNaN(boxVal) && boxVal > 0) ? boxVal : Number((pieceVal * 10).toFixed(2));
+        if (!name || isNaN(depositPrice) || isNaN(fullPrice)) continue;
 
-        let labObj = laboratories.find(l => (l.name || "").toLowerCase() === labName.toLowerCase());
-        let labId = labObj ? labObj.id : "";
-        if (!labObj) {
+        // Procura ou cria laboratório automaticamente
+        let labObj = laboratories.find(l => (l.name || "").toLowerCase() === (labNameRaw || "").toLowerCase());
+        if (!labObj && labNameRaw) {
           const newLabRef = await addDoc(collection(db, COL.laboratories), {
-            name: labName, description: "", isOpen: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
+            name: labNameRaw, description: "", isOpen: true, createdAtMs: Date.now(), createdAt: serverTimestamp()
           });
-          labId = newLabRef.id;
-          laboratories.push({ id: labId, name: labName, isOpen: true });
+          labObj = { id: newLabRef.id, name: labNameRaw };
         }
 
         await addDoc(collection(db, COL.products), {
-          name, laboratoryId: labId, laboratoryName: labName, depositPrice: dep,
-          fullPrice: pieceVal, boxPrice: finalBoxVal, category: cat, createdAt: serverTimestamp()
+          name,
+          laboratoryId: labObj ? labObj.id : "",
+          laboratoryName: labObj ? labObj.name : (labNameRaw || "Geral"),
+          depositPrice,
+          boxPrice: isNaN(boxPrice) ? fullPrice * 10 : boxPrice,
+          fullPrice,
+          directUnitPrice: 0,
+          directBoxPrice: 0,
+          category: category || "Geral",
+          createdAt: serverTimestamp()
         });
         count++;
       }
-      await logAdminAudit("Importação em lote", `${count} produtos importados`);
+      await logAdminAudit("Importou Produtos em Lote", `${count} produto(s) importado(s)`);
       document.getElementById("bulkInput").value = "";
-      alert(`${count} produtos importados com sucesso!`);
+      alert(`${count} produto(s) importado(s) com sucesso!`);
     };
 
     window.deleteProduct = async function (productId, prodName) {
       if (!verifyCurrentAdminPassword()) return;
       await deleteDoc(doc(db, COL.products, productId));
-      await logAdminAudit("Excluiu produto", `Produto: ${prodName}`);
+      await logAdminAudit("Excluiu Produto", `Produto: ${prodName}`);
     };
 
-    window.renderAdminProducts = function () {
+    function renderAdminProducts() {
       const tbody = document.getElementById("adminProductsTable");
       if (!tbody) return;
-      const sortedList = sortProductsAlphabetically(products);
 
-      tbody.innerHTML = sortedList.map(p => {
+      tbody.innerHTML = products.map(p => {
         const info = getBoxesInfo(p.id);
-        const boxTotalValue = p.boxPrice !== undefined && p.boxPrice !== null ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
+        const boxVal = p.boxPrice !== undefined && p.boxPrice !== null ? Number(p.boxPrice) : Number(p.fullPrice || 0) * 10;
         const labName = getProductLabName(p);
-        const labOpen = isProductLabOpen(p);
 
         return `
           <tr>
             <td class="p-3 font-bold text-blue-950">${p.name}</td>
-            <td class="p-3">
-              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${labOpen ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-700'}">
-                🧪 ${labName} ${labOpen ? '' : '(Fechado)'}
-              </span>
-            </td>
-            <td class="p-3 text-slate-600">${p.category || '-'}</td>
-            <td class="p-3 text-blue-600 font-semibold">${formatBRL(p.depositPrice)}</td>
-            <td class="p-3 text-blue-950 font-bold">${formatBRL(p.fullPrice)}</td>
-            <td class="p-3 text-slate-800 font-bold">${formatBRL(boxTotalValue)}</td>
-            <td class="p-3 text-slate-600">${info.completedBoxesCount} fechado(s) • Ativas: ${info.total}</td>
-            <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
-              <button type="button" onclick="editProductPrice('${p.id}', '${p.name.replace(/'/g, "")}', ${Number(p.fullPrice || 0)}, ${boxTotalValue}, ${Number(p.depositPrice || 0)})"
-                class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold">
+            <td class="p-3 text-blue-700 font-semibold">🧪 ${labName}</td>
+            <td class="p-3 text-slate-600">${p.category || "-"}</td>
+            <td class="p-3 text-emerald-700 font-semibold">${formatBRL(p.depositPrice)}</td>
+            <td class="p-3 text-blue-700 font-bold">${formatBRL(p.fullPrice)}</td>
+            <td class="p-3 text-blue-950 font-bold">${formatBRL(boxVal)}</td>
+            <td class="p-3 text-slate-700">${info.total} pçs</td>
+            <td class="p-3 text-right space-x-2 whitespace-nowrap">
+              <button type="button" onclick="editProductPrices('${p.id}', '${p.name.replace(/'/g, "")}', ${p.depositPrice}, ${p.fullPrice}, ${boxVal})"
+                class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold">
                 Editar Valores
               </button>
               <button type="button" onclick="deleteProduct('${p.id}', '${p.name.replace(/'/g, "")}')"
-                class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-semibold">
+                class="px-2.5 py-1 rounded bg-red-50 text-red-600 border border-red-200 font-semibold">
                 Excluir
               </button>
             </td>
           </tr>
         `;
       }).join("");
-    };
+    }
 
-    window.addNewAdmin = async function (e) {
-      e.preventDefault();
-      if (!verifyCurrentAdminPassword()) return;
+    function renderAdminClosings() {
+      const container = document.getElementById("adminClosingsList");
+      const filter = document.getElementById("adminClosingFilter")?.value || "ALL";
+      if (!container) return;
 
-      const name = document.getElementById("newAdminName").value.trim();
-      const email = document.getElementById("newAdminEmail").value.trim().toLowerCase();
-      const password = document.getElementById("newAdminPass").value;
+      const boxItems = [];
+      products.forEach(p => {
+        const info = getBoxesInfo(p.id);
+        info.boxes.forEach(box => {
+          if (filter === "COMPLETED" && !box.isComplete) return;
+          if (filter === "IN_PROGRESS" && box.isComplete) return;
+          boxItems.push({ product: p, box });
+        });
+      });
 
-      if (admins.some(a => (a.email || "").toLowerCase() === email)) { alert("E-mail já cadastrado."); return; }
-
-      await addDoc(collection(db, COL.admins), { name, email, password, isMaster: false, createdAtMs: Date.now() });
-      await logAdminAudit("Cadastrou novo administrador", `${name} (${email})`);
-      e.target.reset();
-      alert(`Administrador ${name} cadastrado!`);
-    };
-
-    window.deleteAdminAccount = async function (adminId, adminName) {
-      if (admins.length <= 1 || !verifyCurrentAdminPassword()) return;
-      await deleteDoc(doc(db, COL.admins, adminId));
-      await logAdminAudit("Removeu administrador", adminName);
-    };
-
-    function renderAdminsAndAudit() {
-      const adminsTbody = document.getElementById("adminsTableBody");
-      const logsTbody = document.getElementById("auditLogsTableBody");
-
-      if (adminsTbody) {
-        adminsTbody.innerHTML = admins.map(a => `
-          <tr>
-            <td class="p-3 font-semibold text-blue-950">${a.name}</td>
-            <td class="p-3 text-slate-600">${a.email}</td>
-            <td class="p-3 text-slate-500">${formatDateTime(a.createdAtMs)}</td>
-            <td class="p-3 text-right">
-              <button type="button" onclick="deleteAdminAccount('${a.id}', '${a.name.replace(/'/g, "")}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 text-[11px]">Remover</button>
-            </td>
-          </tr>
-        `).join("");
+      if (boxItems.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Nenhum Box encontrado.</p>`;
+        return;
       }
 
-      if (logsTbody) {
-        logsTbody.innerHTML = auditLogs.length === 0
-          ? `<tr><td colspan="4" class="p-4 text-center text-slate-500">Nenhuma alteração registrada ainda.</td></tr>`
-          : auditLogs.map(log => `
-            <tr>
-              <td class="p-3 text-slate-500 whitespace-nowrap">${formatDateTime(log.createdAtMs)}</td>
-              <td class="p-3 font-semibold text-blue-700">${log.adminName}</td>
-              <td class="p-3 font-medium text-blue-950">${log.action}</td>
-              <td class="p-3 text-slate-600">${log.details}</td>
-            </tr>
-          `).join("");
-      }
+      container.innerHTML = boxItems.map(({ product: p, box }) => `
+        <div class="bg-white border border-blue-100 rounded-xl p-4 space-y-2 text-xs shadow-sm">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-blue-950 text-sm">${p.name} [${getProductLabName(p)}] — Box #${box.boxNumber} (${box.members.length}/10)</h4>
+            <span class="px-2.5 py-0.5 rounded-full font-bold ${box.isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${box.isComplete ? 'Liberado' : 'Em Formação'}
+            </span>
+          </div>
+          <p class="text-slate-600">Participantes: ${box.members.map(m => m.clientName).join(", ")}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderWeeklyRevenue() {
+      const select = document.getElementById("weeklySelector");
+      const cardsEl = document.getElementById("weeklySummaryCards");
+      const historyEl = document.getElementById("weeklyHistoryTable");
+      if (!select || !cardsEl || !historyEl) return;
+
+      const currentCycle = getRateioCycleInfo(Date.now());
+      const cyclesMap = new Map();
+      cyclesMap.set(currentCycle.key, { info: currentCycle, count: 0, deposits: 0, settledRemaining: 0 });
+
+      reservations.forEach(r => {
+        if (r.status === "CANCELLED") return;
+        const cInfo = getRateioCycleInfo(r.createdAtMs || Date.now());
+        if (!cyclesMap.has(cInfo.key)) cyclesMap.set(cInfo.key, { info: cInfo, count: 0, deposits: 0, settledRemaining: 0 });
+        const item = cyclesMap.get(cInfo.key);
+        item.count += 1;
+        item.deposits += Number(r.depositPrice || 0);
+        if (r.paidFull) item.settledRemaining += Math.max(0, Number(r.fullPrice || 0) - Number(r.depositPrice || 0));
+      });
+
+      const sortedCycles = Array.from(cyclesMap.values()).sort((a, b) => b.info.cycleNumber - a.info.cycleNumber);
+      const prevSelected = select.value;
+      select.innerHTML = sortedCycles.map(c => `<option value="${c.info.key}">${c.info.label}</option>`).join("");
+      if (prevSelected && cyclesMap.has(prevSelected)) select.value = prevSelected;
+
+      const activeData = cyclesMap.get(select.value) || sortedCycles[0];
+      const totalCollected = activeData.deposits + activeData.settledRemaining;
+
+      cardsEl.innerHTML = `
+        <div class="bg-white border border-blue-100 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-slate-500">Sinais Arrecadados (${activeData.info.shortTitle})</p>
+          <p class="text-xl font-extrabold text-blue-600 mt-1">${formatBRL(activeData.deposits)}</p>
+        </div>
+        <div class="bg-white border border-blue-100 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-slate-500">Restantes Quitados</p>
+          <p class="text-xl font-extrabold text-blue-950 mt-1">${formatBRL(activeData.settledRemaining)}</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-emerald-800">Total Geral do Ciclo</p>
+          <p class="text-xl font-extrabold text-emerald-700 mt-1">${formatBRL(totalCollected)}</p>
+        </div>
+      `;
+
+      historyEl.innerHTML = sortedCycles.map(c => `
+        <tr>
+          <td class="p-3 font-bold text-blue-950">${c.info.label}</td>
+          <td class="p-3">${c.count} pçs</td>
+          <td class="p-3 text-blue-600 font-bold">${formatBRL(c.deposits)}</td>
+          <td class="p-3">${formatBRL(c.settledRemaining)}</td>
+          <td class="p-3 text-right font-extrabold text-emerald-700">${formatBRL(c.deposits + c.settledRemaining)}</td>
+          <td class="p-3 text-center">
+            <button type="button" onclick="triggerWeeklyReportEmail(true, '${c.info.key}')" class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold">
+              Enviar
+            </button>
+          </td>
+        </tr>
+      `).join("");
     }
 
     window.saveSettings = async function () {
-      if (!verifyCurrentAdminPassword()) return;
       const pixType = document.getElementById("settingPixType").value;
       const pixKey = document.getElementById("settingPixKey").value.trim();
       const pixReceiverName = document.getElementById("settingPixReceiverName").value.trim() || BRAND_NAME;
@@ -3545,25 +3497,75 @@ ${itemsBulletList}
       const storeWhatsapp = document.getElementById("settingStoreWhatsapp").value.trim();
       const whatsappGroupUrl = document.getElementById("settingWhatsappGroupUrl").value.trim();
 
-      if (!pixKey) { alert("Informe a Chave PIX."); return; }
+      if (!verifyCurrentAdminPassword()) return;
 
       await setDoc(doc(db, COL.config, "store"), {
-        pixType, pixKey, pixReceiverName, pixCity, storeWhatsapp, whatsappGroupUrl
+        pixType, pixKey, pixReceiverName, pixCity, storeWhatsapp, whatsappGroupUrl, updatedAt: serverTimestamp()
       }, { merge: true });
-      await logAdminAudit("Atualizou Configurações PIX / Grupo WPP", `Chave: ${pixKey}`);
-      alert(`Configurações da ${BRAND_NAME} salvas com sucesso!`);
+
+      await logAdminAudit("Atualizou Config PIX & Grupo WPP", `Chave: ${pixKey} | Grupo: ${whatsappGroupUrl || 'Não definido'}`);
+      alert(`Configurações salvas com sucesso!`);
     };
 
     window.saveEmailJsSettings = async function () {
-      if (!verifyCurrentAdminPassword()) return;
       const emailJsPublicKey = document.getElementById("settingEmailJsPublicKey").value.trim();
       const emailJsServiceId = document.getElementById("settingEmailJsServiceId").value.trim();
       const emailJsTemplateId = document.getElementById("settingEmailJsTemplateId").value.trim();
+      if (!verifyCurrentAdminPassword()) return;
 
-      await setDoc(doc(db, COL.config, "store"), { emailJsPublicKey, emailJsServiceId, emailJsTemplateId }, { merge: true });
-      if (emailJsPublicKey && window.emailjs) window.emailjs.init({ publicKey: emailJsPublicKey });
+      await setDoc(doc(db, COL.config, "store"), {
+        emailJsPublicKey, emailJsServiceId, emailJsTemplateId, updatedAt: serverTimestamp()
+      }, { merge: true });
       alert("Configurações de e-mail salvas!");
     };
+
+    window.addNewAdmin = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("newAdminName").value.trim();
+      const email = document.getElementById("newAdminEmail").value.trim().toLowerCase();
+      const password = document.getElementById("newAdminPass").value;
+      if (!verifyCurrentAdminPassword()) return;
+
+      await addDoc(collection(db, COL.admins), {
+        name, email, password, isMaster: false, createdBy: currentAdmin.name, createdAtMs: Date.now()
+      });
+      await logAdminAudit("Cadastrou Novo Admin", `Admin: ${name} (${email})`);
+      e.target.reset();
+    };
+
+    window.deleteAdmin = async function (adminId, adminName) {
+      if (admins.length <= 1) { alert("Não é possível excluir o único administrador."); return; }
+      if (!verifyCurrentAdminPassword()) return;
+      await deleteDoc(doc(db, COL.admins, adminId));
+      await logAdminAudit("Excluiu Admin", `Admin removido: ${adminName}`);
+    };
+
+    function renderAdminsAndAudit() {
+      const adminsBody = document.getElementById("adminsTableBody");
+      const logsBody = document.getElementById("auditLogsTableBody");
+      if (adminsBody) {
+        adminsBody.innerHTML = admins.map(a => `
+          <tr>
+            <td class="p-3 font-bold text-blue-950">${a.name}</td>
+            <td class="p-3 text-blue-700">${a.email}</td>
+            <td class="p-3 text-slate-600">${formatDateTime(a.createdAtMs)}</td>
+            <td class="p-3 text-right">
+              <button type="button" onclick="deleteAdmin('${a.id}', '${a.name.replace(/'/g, "")}')" class="px-2 py-1 rounded bg-red-50 text-red-600 border border-red-200 font-semibold">Remover</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+      if (logsBody) {
+        logsBody.innerHTML = auditLogs.map(log => `
+          <tr>
+            <td class="p-3 text-slate-500 whitespace-nowrap">${formatDateTime(log.createdAtMs)}</td>
+            <td class="p-3 font-bold text-blue-950">${log.adminName}</td>
+            <td class="p-3 text-blue-700 font-semibold">${log.action}</td>
+            <td class="p-3 text-slate-600">${log.details}</td>
+          </tr>
+        `).join("");
+      }
+    }
   </script>
 </body>
 </html>
